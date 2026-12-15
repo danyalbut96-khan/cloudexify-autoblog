@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["main", "docs/project-foundation"]
+    branches: ["main", "feature/windows-first-class-support"]
   pull_request:
   workflow_dispatch:
 
@@ -11,13 +11,12 @@ permissions:
 
 jobs:
   test:
+    name: Tests (Ubuntu)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -34,9 +33,36 @@ jobs:
         run: pytest -q
       - name: Lint
         run: ruff check autoblog tests main.py --output-format=github
-      - name: Build and validate Python distributions
+      - name: Build and validate distributions
         run: |
           python -m build
           python -m twine check --strict dist/*
       - name: Validate Discord Worker syntax
         run: node --check discord-worker/src/index.js && node --check discord-worker/scripts/register-commands.mjs
+
+  windows:
+    name: Windows installation and CLI smoke test
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install package in virtual environment
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv\Scripts\python.exe -m pip install ".[cloudflare,dev]"
+      - name: CLI smoke test
+        shell: pwsh
+        run: |
+          .\.venv\Scripts\autoblog.exe --version
+          .\.venv\Scripts\autoblog.exe init --defaults
+          .\.venv\Scripts\autoblog.exe validate
+          if (-not (Test-Path ".env")) { throw ".env was not created" }
+          if (-not (Test-Path "config\settings.yml")) { throw "settings.yml was not created" }
+      - name: Test suite
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe -m pytest -q
