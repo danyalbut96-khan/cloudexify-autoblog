@@ -11,7 +11,7 @@
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-10B981">
   <img alt="GitHub Actions" src="https://img.shields.io/badge/Automation-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white">
   <img alt="Local CLI" src="https://img.shields.io/badge/Mode-Local%20CLI-4B5563?logo=gnubash&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/Version-0.2.0--alpha-orange">
+  <img alt="Version" src="https://img.shields.io/badge/Version-0.3.0-orange">
 </p>
 
 **An extensible, self-hosted blog automation toolkit. Run it locally on Windows or Linux, or automate it with GitHub Actions.**
@@ -67,7 +67,7 @@ flowchart TD
 
 ## Feature matrix
 
-| Capability | 0.2.0a1 development line |
+| Capability | 0.3.0 |
 |---|---|
 | Generic publication configuration | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Local Python CLI and package entry point | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
