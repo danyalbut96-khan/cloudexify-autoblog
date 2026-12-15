@@ -24,6 +24,12 @@ Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as
 
 Enable Blogger API v3 in [Google Cloud Console](https://console.cloud.google.com/), configure OAuth consent, create an OAuth client, request scope `https://www.googleapis.com/auth/blogger`, and obtain a refresh token for the account that can edit the destination blog.
 
+## Optional local dashboard
+
+- `AUTOBLOG_DASHBOARD_TOKEN` — optional persistent login token for the local dashboard. If blank, a random token is generated and printed at startup.
+
+Keep the dashboard bound to localhost. See [dashboard security guidance](dashboard.md).
+
 ## Optional Supabase state backend
 
 | GitHub Setting | Type | Purpose |
