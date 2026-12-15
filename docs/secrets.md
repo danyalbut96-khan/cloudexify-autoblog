@@ -8,7 +8,8 @@ Never paste real keys into source files, issues, pull requests, screenshots or w
 
 | GitHub Secret | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Gemini API access when Gemini is selected |\n| `ANTHROPIC_API_KEY` | Anthropic API access when Anthropic is selected or configured as fallback |
+| `GEMINI_API_KEY` | Gemini API access when Gemini is selected |
+| `ANTHROPIC_API_KEY` | Anthropic API access when Anthropic is selected or configured as fallback |
 
 Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as `GEMINI_API_KEY`. For Anthropic, create an API key in the Anthropic Console and store it as `ANTHROPIC_API_KEY`. The `GEMINI_MODEL` and `ANTHROPIC_MODEL` variables can optionally override the primary provider's YAML model; leave them blank to use the configured model.
 
