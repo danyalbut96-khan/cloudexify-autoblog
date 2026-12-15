@@ -172,6 +172,10 @@ def validate_config(cfg: dict[str, Any]) -> None:
     backend = state.get("backend", "local")
     if backend not in {"local", "supabase"}:
         raise ConfigError("state.backend must be 'local' or 'supabase'.")
+    if backend == "local":
+        state_path = state.get("path", "data/state.json")
+        if not isinstance(state_path, str) or not state_path.strip():
+            raise ConfigError("state.path must be a non-empty path.")
     if backend == "supabase":
         supabase = state.get("supabase", {})
         if not isinstance(supabase, dict):
