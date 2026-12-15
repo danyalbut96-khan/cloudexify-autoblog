@@ -200,13 +200,14 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 
 | Secret | Needed for |
 |---|---|
-| `GEMINI_API_KEY` | Gemini article generation |\n| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
+| `GEMINI_API_KEY` | Gemini article generation |
+| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
 | `BLOGGER_REFRESH_TOKEN` | Blogger publishing |
 
-Only the Gemini key is required for a dry-run. Blogger credentials are required when publishing.
+Only the selected provider's API key is required for a dry-run; configure both keys when automatic fallback is enabled. Blogger credentials are required when publishing.
 
 ## 🔌 Optional integrations
 
