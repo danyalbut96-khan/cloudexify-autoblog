@@ -75,12 +75,14 @@ def _ask_int(label: str, default: int, minimum: int) -> int:
         return value
 
 
-def _save_gemini_key(env_target: Path) -> None:
+def _save_provider_key(env_target: Path, provider: str) -> None:
+    key_name = "GEMINI_API_KEY" if provider == "gemini" else "ANTHROPIC_API_KEY"
+    provider_label = "Gemini" if provider == "gemini" else "Anthropic"
     if not sys.stdin.isatty():
-        print(f"Add your Gemini API key later in {env_target}.")
+        print(f"Add your {provider_label} API key later in {env_target}.")
         return
     try:
-        key = getpass.getpass("Gemini API key (leave blank to add it later): ").strip()
+        key = getpass.getpass(f"{provider_label} API key (leave blank to add it later): ").strip()
     except (EOFError, KeyboardInterrupt):
         print("\nSkipping API key; you can add it later.")
         return
@@ -88,14 +90,14 @@ def _save_gemini_key(env_target: Path) -> None:
         print("Skipped API key.")
         return
     current = env_target.read_text(encoding="utf-8") if env_target.exists() else ""
-    lines = [line for line in current.splitlines() if not line.startswith("GEMINI_API_KEY=")]
-    lines.append(f"GEMINI_API_KEY={key}")
+    lines = [line for line in current.splitlines() if not line.startswith(f"{key_name}=")]
+    lines.append(f"{key_name}={key}")
     env_target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     try:
         env_target.chmod(0o600)
     except OSError:
         pass
-    print("Saved Gemini API key in the private .env file.")
+    print(f"Saved {provider_label} API key in the private .env file.")
 
 
 def _init_config(path: str, force: bool, defaults: bool = False) -> int:
@@ -170,7 +172,9 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
             if confirmation != "LIVE":
                 app["publish_mode"] = "draft"
                 print("Confirmation not received; kept safe draft mode.")
-        _save_gemini_key(env_target)
+        _save_provider_key(env_target, llm["provider"])
+        if fallback["enabled"]:
+            _save_provider_key(env_target, fallback["provider"])
     else:
         print("Created starter configuration without interactive prompts.")
 
