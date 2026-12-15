@@ -2,7 +2,7 @@
 
 All notable project changes are documented here.
 
-## [0.2.0] - Unreleased
+## [0.2.0a1] - Unreleased
 
 - Add local terminal-first CLI and package installation workflow.
 - Add optional Discord webhook notifications.

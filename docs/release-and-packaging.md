@@ -44,7 +44,7 @@ autoblog run --topic "A topic for my publication" --dry-run
 
 ## GitHub Releases
 
-When a version tag such as `v0.2.0` is pushed, the release workflow:
+When a version tag such as `v0.2.0a1` is pushed, the release workflow:
 1. Runs tests and lint.
 2. Builds wheel and source distributions.
 3. Validates package metadata.
@@ -59,7 +59,7 @@ Do not tag a release until the matching reviewed commit is merged into `main`.
 2. Update `CHANGELOG.md`.
 3. Run `pytest -q`, `ruff check autoblog tests` and `python -m build`.
 4. Merge the release PR.
-5. Create and push a matching tag, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
+5. Create and push a matching tag, e.g. `git tag v0.2.0a1 && git push origin v0.2.0a1`.
 
 Use semantic versioning: patch for compatible fixes, minor for compatible features, major for breaking CLI/config changes.
 
