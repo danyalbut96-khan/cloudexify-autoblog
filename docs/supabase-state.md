@@ -21,7 +21,7 @@ Set state in config/settings.yml:
         blog_key: finance-publication
         table: autoblog_state
 
-Each publication must use its own stable blog_key. The key scopes history for that blog; multiple profiles can share one Supabase project/table without mixing duplicate-title history.
+Create one private configuration file per publication with autoblog init --config config/profiles/name.yml. Each publication must use its own stable blog_key. The key scopes history for that blog; multiple profiles can share one Supabase project/table without mixing duplicate-title history.
 
 ## 3. Validate and run
 
