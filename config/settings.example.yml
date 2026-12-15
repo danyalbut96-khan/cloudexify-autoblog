@@ -1,0 +1,50 @@
+# Copy this file to config/settings.yml and customize it for your publication.
+app:
+  name: "My Publication"
+  language: "English"
+  audience: "Describe the intended audience"
+  niche: "Technology, education, travel, food, or another topic"
+  timezone: "UTC"
+  publish_mode: "draft" # draft | live
+  max_articles_per_run: 1
+
+content:
+  categories: ["Guides", "News", "Analysis"]
+  default_category: "Guides"
+  article_type: "evergreen" # evergreen | news
+  min_words: 700
+  max_words: 1400
+  min_headings: 3
+  tone: "Clear, factual, practical"
+  include_faq: true
+  system_instructions: "Use original wording. Never invent facts, quotations, statistics, or sources."
+
+research:
+  enabled: true
+  max_age_hours: 72
+  max_candidates: 20
+  request_timeout_seconds: 20
+  feeds:
+    - name: "Example feed"
+      url: "https://example.com/feed.xml"
+      weight: 1
+
+llm:
+  provider: "gemini"
+  model: "gemini-2.5-flash"
+  max_output_tokens: 8192
+  temperature: 0.4
+
+publishing:
+  platform: "blogger" # blogger is the first supported adapter
+  blogger:
+    blog_id_env: "BLOGGER_BLOG_ID"
+
+images:
+  mode: "none" # none | wikimedia (planned adapter)
+  max_images: 0
+
+quality:
+  reject_duplicate_titles: true
+  require_sources_for_news: true
+  block_on_warnings: true
