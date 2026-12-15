@@ -37,7 +37,7 @@ Run:
 autoblog init
 ```
 
-The wizard asks for publication identity, language, timezone, tone, categories, article type, minimum/maximum word limits, Gemini model, image mode/model, and Blogger publishing mode. Press Enter to keep the suggested value. Draft is the safe default; selecting live requires typing LIVE to confirm. The wizard can securely prompt for the Gemini API key without echoing it to the terminal.
+The wizard asks for publication identity, language, timezone, tone, categories, article type, minimum/maximum word limits, primary AI provider/model, optional fallback provider/model, image mode/model, and Blogger publishing mode. Press Enter to keep the suggested value. Draft is the safe default; selecting live requires typing LIVE to confirm. The wizard can securely prompt for the Gemini API key without echoing it to the terminal.
 
 It creates:
 
