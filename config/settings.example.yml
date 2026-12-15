@@ -1,9 +1,9 @@
-# Copy this file to config/settings.yml and customize it for your publication.
+# Copy to config/settings.yml, then customize every publication-specific field.
 app:
   name: "My Publication"
   language: "English"
-  audience: "Describe the intended audience"
-  niche: "Technology, education, travel, food, or another topic"
+  audience: "Describe your intended readers"
+  niche: "Your publication topic"
   timezone: "UTC"
   publish_mode: "draft" # draft | live
   max_articles_per_run: 1
@@ -11,12 +11,11 @@ app:
 content:
   categories: ["Guides", "News", "Analysis"]
   default_category: "Guides"
-  article_type: "evergreen" # evergreen | news
+  article_type: "evergreen"
   min_words: 700
   max_words: 1400
   min_headings: 3
   tone: "Clear, factual, practical"
-  include_faq: true
   system_instructions: "Use original wording. Never invent facts, quotations, statistics, or sources."
 
 research:
@@ -36,15 +35,13 @@ llm:
   temperature: 0.4
 
 publishing:
-  platform: "blogger" # blogger is the first supported adapter
-  blogger:
-    blog_id_env: "BLOGGER_BLOG_ID"
+  platform: "blogger"
 
 images:
-  mode: "none" # none | wikimedia (planned adapter)
-  max_images: 0
+  mode: "none" # none | cloudflare
+  model: "@cf/black-forest-labs/flux-2-dev"
+  insert_in_article: true
 
 quality:
   reject_duplicate_titles: true
-  require_sources_for_news: true
-  block_on_warnings: true
+  min_headings: 3
