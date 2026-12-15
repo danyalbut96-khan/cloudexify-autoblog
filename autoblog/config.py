@@ -138,8 +138,8 @@ def validate_config(cfg: dict[str, Any]) -> None:
         _integer(feed.get("weight", 1), f"research.feeds[{index}].weight", 1, 100)
 
     images = cfg.setdefault("images", {"mode": "none"})
-    if not isinstance(images, dict) or images.get("mode", "none") not in {"none", "cloudflare"}:
-        raise ConfigError("images.mode must be 'none' or 'cloudflare'.")
+    if not isinstance(images, dict) or images.get("mode", "none") not in {"none", "cloudflare", "wikimedia"}:
+        raise ConfigError("images.mode must be 'none', 'cloudflare' or 'wikimedia'.")
     if images.get("mode") == "cloudflare":
         model = images.get("model", "")
         if not isinstance(model, str) or not model.strip():
