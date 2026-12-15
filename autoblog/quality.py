@@ -1,14 +1,14 @@
 from __future__ import annotations
 
+import html.parser
 import re
-from html.parser import HTMLParser
-from urllib.parse import urlparse
+import urllib.parse
 
 
 ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "blockquote", "strong", "em", "a", "br"}
 
 
-class _TextExtractor(HTMLParser):
+class _TextExtractor(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
@@ -20,7 +20,7 @@ class _TextExtractor(HTMLParser):
         if tag == "a":
             if set(attributes) != {"href"}:
                 raise ValueError("Links may contain only an href attribute.")
-            parsed = urlparse(attributes["href"])
+            parsed = urllib.parse.urlparse(attributes["href"])
             if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
                 raise ValueError("Links must use valid HTTPS URLs.")
         elif attrs:
