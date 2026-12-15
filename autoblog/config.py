@@ -87,11 +87,24 @@ def validate_config(cfg: dict[str, Any]) -> None:
         raise ConfigError("content.max_words must be greater than or equal to content.min_words.")
     min_headings = _integer(content.get("min_headings", 3), "content.min_headings", 1, 30)
 
-    if llm.get("provider", "gemini") != "gemini":
-        raise ConfigError("The current release supports Gemini. Additional providers are planned.")
-    model = llm.get("model", "gemini-3.5-flash-lite")
+    provider = llm.get("provider", "gemini")
+    if provider not in {"gemini", "anthropic"}:
+        raise ConfigError("llm.provider must be 'gemini' or 'anthropic'.")
+    model = llm.get("model", "")
     if not isinstance(model, str) or not model.strip():
-        raise ConfigError("llm.model must be a non-empty Gemini model identifier.")
+        raise ConfigError("llm.model must be a non-empty model identifier for the selected provider.")
+    fallback = llm.get("fallback", {"enabled": False})
+    if not isinstance(fallback, dict):
+        raise ConfigError("llm.fallback must be a YAML mapping.")
+    if not isinstance(fallback.get("enabled", False), bool):
+        raise ConfigError("llm.fallback.enabled must be true or false.")
+    if fallback.get("enabled", False):
+        fallback_provider = fallback.get("provider")
+        fallback_model = fallback.get("model")
+        if fallback_provider not in {"gemini", "anthropic"} or fallback_provider == provider:
+            raise ConfigError("llm.fallback.provider must be a different supported provider.")
+        if not isinstance(fallback_model, str) or not fallback_model.strip():
+            raise ConfigError("llm.fallback.model must be set when fallback is enabled.")
     _integer(llm.get("max_output_tokens", 8192), "llm.max_output_tokens", 256, 32768)
     temperature = llm.get("temperature", 0.4)
     if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
