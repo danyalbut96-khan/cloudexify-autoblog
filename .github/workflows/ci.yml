@@ -52,6 +52,9 @@ jobs:
       - name: Test Windows installer
         shell: pwsh
         run: .\scripts\install-windows.ps1 -SkipOptionalCloudflare -SkipSetupWizard
+      - name: Install development test dependencies
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe -m pip install ".[dev]"
       - name: CLI smoke test
         shell: pwsh
         run: |
@@ -76,6 +79,8 @@ jobs:
         run: bash -n scripts/install-linux.sh
       - name: Test Linux installer
         run: bash scripts/install-linux.sh --skip-cloudflare --skip-setup
+      - name: Install development test dependencies
+        run: .venv/bin/python -m pip install ".[dev]"
       - name: CLI smoke test
         run: |
           .venv/bin/autoblog --version
