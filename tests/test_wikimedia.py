@@ -1,5 +1,3 @@
-from types import SimpleNamespace
-
 import pytest
 
 from autoblog.images.wikimedia import CommonsError, WikimediaCommonsProvider
@@ -68,3 +66,32 @@ def test_commons_search_rejects_noncommercial_and_unsupported_images():
     ])
     with pytest.raises(CommonsError, match="No suitable"):
         WikimediaCommonsProvider(session=session).search("test")
+
+
+def test_wikimedia_image_is_inserted_with_visible_credit(tmp_path, monkeypatch):
+    from autoblog.images.wikimedia import CommonsImage
+    from autoblog.pipeline import _add_cover_image
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "autoblog.images.wikimedia.WikimediaCommonsProvider.search",
+        lambda self, query: CommonsImage(
+            image_url="https://upload.wikimedia.org/image.jpg",
+            page_url="https://commons.wikimedia.org/wiki/File:Test.jpg",
+            page_title="File:Test.jpg",
+            alt_text="Test image",
+            artist="Jane Doe",
+            license_name="CC BY-SA 4.0",
+            license_url="https://creativecommons.org/licenses/by-sa/4.0/",
+        ),
+    )
+    article = {"title": "Test article", "body_html": "<h2>Overview</h2><p>Text.</p>"}
+    cfg = {"app": {"niche": "Technology"}, "images": {"mode": "wikimedia", "insert_in_article": True}}
+
+    artifact = _add_cover_image(article, cfg, "test-article", dry_run=True)
+
+    assert artifact == "out/test-article-image-attribution.json"
+    assert (tmp_path / artifact).exists()
+    assert "upload.wikimedia.org/image.jpg" in article["body_html"]
+    assert "Jane Doe" in article["body_html"]
+    assert "CC BY-SA 4.0" in article["body_html"]
