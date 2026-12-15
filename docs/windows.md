@@ -54,7 +54,7 @@ The setup wizard writes selected values to config/settings.yml. Publication name
 
 Edit config\settings.yml in Notepad or VS Code to change selections later. Run autoblog validate after editing. A non-empty GEMINI_MODEL in .env overrides llm.model in YAML.
 
-Secrets belong in the root .env file, never in YAML or source control. GEMINI_API_KEY is required for generation. Blogger OAuth values are needed only for publishing. Discord and Cloudflare are optional.
+Secrets belong in the root .env file, never in YAML or source control. Set the key for the selected provider: GEMINI_API_KEY or ANTHROPIC_API_KEY. Configure both keys if automatic fallback is enabled. Blogger OAuth values are needed only for publishing. Discord and Cloudflare are optional.
 
 ## Generated files
 
