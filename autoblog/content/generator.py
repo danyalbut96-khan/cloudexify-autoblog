@@ -13,6 +13,7 @@ You are an editorial writer for {app['name']}.
 Niche: {app['niche']}
 Audience: {app['audience']}
 Language: {app['language']}
+Timezone context: {app.get('timezone', 'UTC')}
 Tone: {content.get('tone', 'Clear and factual')}
 Article type: {content.get('article_type', 'evergreen')}
 Topic: {topic}
@@ -43,7 +44,7 @@ Do not include scripts, styles, forms, iframes, images, or inline event handlers
 
 
 def generate(cfg: dict[str, Any], topic: str, source_text: str = "") -> dict[str, Any]:
-    provider = GeminiProvider(model=cfg["llm"].get("model", "gemini-2.5-flash"))
+    provider = GeminiProvider(model=cfg["llm"].get("model", "gemini-3.5-flash-lite"))
     return provider.generate_article(
         build_prompt(cfg, topic, source_text),
         max_output_tokens=int(cfg["llm"].get("max_output_tokens", 8192)),
