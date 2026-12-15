@@ -165,6 +165,23 @@ def validate_config(cfg: dict[str, Any]) -> None:
     if "insert_in_article" in images and not isinstance(images["insert_in_article"], bool):
         raise ConfigError("images.insert_in_article must be true or false.")
 
+    state = cfg.setdefault("state", {"backend": "local"})
+    if not isinstance(state, dict):
+        raise ConfigError("state must be a YAML mapping.")
+    backend = state.get("backend", "local")
+    if backend not in {"local", "supabase"}:
+        raise ConfigError("state.backend must be 'local' or 'supabase'.")
+    if backend == "supabase":
+        supabase = state.get("supabase", {})
+        if not isinstance(supabase, dict):
+            raise ConfigError("state.supabase must be a YAML mapping.")
+        blog_key = supabase.get("blog_key")
+        if not isinstance(blog_key, str) or not blog_key.strip():
+            raise ConfigError("state.supabase.blog_key must be a non-empty identifier.")
+        table = supabase.get("table", "autoblog_state")
+        if not isinstance(table, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table):
+            raise ConfigError("state.supabase.table must be a valid SQL identifier.")
+
     if not isinstance(cfg["quality"].get("reject_duplicate_titles", True), bool):
         raise ConfigError("quality.reject_duplicate_titles must be true or false.")
     # Retain the historical quality key as a compatibility fallback.
