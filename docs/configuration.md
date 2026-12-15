@@ -1,8 +1,8 @@
 # Configuration
 
-Run `autoblog init` to create a starter configuration and a local `.env` file. Edit `config/settings.yml` for your publication.
+Run `autoblog init` for an interactive first-time setup. The wizard writes `config/settings.yml` and can securely collect your Gemini API key into `.env`. For unattended setup, use `autoblog init --defaults`.
 
-## Main sections
+## What users can edit
 
 - `app`: publication name, audience, niche, language, timezone and publish mode.
 - `content`: category allow-list, article length, headings, tone and editorial instructions.
@@ -19,17 +19,20 @@ Run `autoblog init` to create a starter configuration and a local `.env` file. E
 - `publishing.platform`: `blogger`.
 - `images.mode`: `none` or `cloudflare`.
 
-The application rejects unsupported providers and publishing platforms instead of silently ignoring them.
+The application rejects unsupported providers and publishing platforms instead of silently ignoring them. Keep draft mode until Blogger publishing has been tested.
 
 ## Environment variables
 
 Secrets are loaded from the local `.env` file or injected by GitHub Actions:
 
 - `GEMINI_API_KEY` — required for generation.
+- `GEMINI_MODEL` — optional model override; takes precedence over `llm.model` in YAML.
 - `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN` — required for Blogger publishing.
 - `DISCORD_WEBHOOK_URL` — optional notifications.
 - `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CF_IMAGE_MODEL` — optional image generation.
 - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_BASE_URL` — R2 storage for live image publishing.
+
+Store secrets in `.env`, never in the YAML file or source control. The CLI attempts to restrict `.env` permissions to the current user.
 
 ## Safe publishing
 
