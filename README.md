@@ -213,7 +213,7 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
 | `BLOGGER_REFRESH_TOKEN` | Blogger publishing |
 
-Only the selected provider's API key is required for a dry-run; configure both keys when automatic fallback is enabled. Blogger credentials are required when publishing.
+Only the selected provider's API key is required for a dry-run; configure both keys when automatic fallback is enabled. Blogger OAuth credentials or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables and `WORDPRESS_APP_PASSWORD` as a Secret.
 
 ## 🔌 Optional integrations
 
