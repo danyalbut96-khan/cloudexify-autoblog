@@ -143,9 +143,12 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
         )
         content["min_words"] = _ask_int("Minimum article words", int(content["min_words"]), 100)
         content["max_words"] = _ask_int("Maximum article words", int(content["max_words"]), content["min_words"])
-        llm["provider"] = _ask_choice("Primary AI provider", ["gemini", "anthropic"], llm.get("provider", "gemini"))
+        default_models = {"gemini": "gemini-3.5-flash-lite", "anthropic": "claude-haiku-4-5"}
+        previous_provider = llm.get("provider", "gemini")
+        llm["provider"] = _ask_choice("Primary AI provider", ["gemini", "anthropic"], previous_provider)
         provider_label = "Gemini" if llm["provider"] == "gemini" else "Anthropic"
-        llm["model"] = _ask(f"{provider_label} model ID", llm.get("model", ""))
+        primary_default = llm.get("model", "") if llm["provider"] == previous_provider else default_models[llm["provider"]]
+        llm["model"] = _ask(f"{provider_label} model ID", primary_default or default_models[llm["provider"]])
         fallback = llm.setdefault("fallback", {"enabled": False, "provider": "anthropic", "model": ""})
         fallback["enabled"] = _ask_choice(
             "Enable automatic AI provider fallback", ["no", "yes"],
@@ -153,12 +156,15 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
         ) == "yes"
         if fallback["enabled"]:
             available_fallbacks = [item for item in ("gemini", "anthropic") if item != llm["provider"]]
-            fallback["provider"] = _ask_choice(
-                "Fallback provider", available_fallbacks,
-                fallback.get("provider") if fallback.get("provider") in available_fallbacks else available_fallbacks[0],
-            )
+            previous_fallback_provider = fallback.get("provider")
+            fallback_default_provider = previous_fallback_provider if previous_fallback_provider in available_fallbacks else available_fallbacks[0]
+            fallback["provider"] = _ask_choice("Fallback provider", available_fallbacks, fallback_default_provider)
             fallback_label = "Gemini" if fallback["provider"] == "gemini" else "Anthropic"
-            fallback["model"] = _ask(f"{fallback_label} fallback model ID", fallback.get("model", ""))
+            fallback_model_default = fallback.get("model", "") if fallback["provider"] == previous_fallback_provider else ""
+            fallback["model"] = _ask(
+                f"{fallback_label} fallback model ID",
+                fallback_model_default or default_models[fallback["provider"]],
+            )
 
         images = config.setdefault("images", {})
         images["mode"] = _ask_choice("Cover image mode", ["none", "cloudflare"], images.get("mode", "none"))
