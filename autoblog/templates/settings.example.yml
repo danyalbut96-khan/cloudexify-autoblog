@@ -5,7 +5,6 @@ app:
   niche: "Your publication topic"
   timezone: "UTC"
   publish_mode: "draft"
-  max_articles_per_run: 1
 
 content:
   categories: ["Guides", "News", "Analysis"]
@@ -13,7 +12,6 @@ content:
   article_type: "evergreen"
   min_words: 700
   max_words: 1400
-  min_headings: 3
   tone: "Clear, useful, factual"
   system_instructions: "Do not invent facts, quotes, statistics, or sources."
 
@@ -43,4 +41,3 @@ images:
 
 quality:
   reject_duplicate_titles: true
-  min_headings: 3
