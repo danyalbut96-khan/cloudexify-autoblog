@@ -41,7 +41,9 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 - **Preview before publishing:** dry-run HTML output and generated image artifacts.
 - **Blogger publishing:** OAuth-based draft or live publishing with duplicate lookup and permalink verification.
 - **Optional Discord alerts:** receive successful-run and failure notifications.
-- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.\n- **Optional Wikimedia Commons images:** source public-domain/CC0/CC BY/CC BY-SA images with visible creator and license attribution.\n- **Optional Wikimedia Commons images:** source openly licensed images with creator and license attribution.\n- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
+- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.
+- **Optional Wikimedia Commons images:** source openly licensed images with creator and license attribution.
+- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
 - **Extensible Python package:** install, import, customize, fork and build your own product.
 
 ## Architecture
@@ -333,7 +335,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Configuration](docs/configuration.md)
 - [API keys and secrets](docs/secrets.md)
 - [Discord notifications and slash-command Worker](docs/discord.md)
-- [Cloudflare](docs/cloudflare.md)\n- [Wikimedia Commons images](docs/wikimedia.md)
+- [Cloudflare](docs/cloudflare.md)
+- [Wikimedia Commons images](docs/wikimedia.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
 - [Troubleshooting](docs/troubleshooting.md)
