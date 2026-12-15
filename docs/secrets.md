@@ -24,7 +24,7 @@ Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as
 
 Enable Blogger API v3 in [Google Cloud Console](https://console.cloud.google.com/), configure OAuth consent, create an OAuth client, request scope `https://www.googleapis.com/auth/blogger`, and obtain a refresh token for the account that can edit the destination blog.
 
-## Optional WordPress publishing
+## Optional Supabase state backend\n\n| GitHub Setting | Type | Purpose |\n|---|---|---|\n| `SUPABASE_URL` | Variable | Supabase project HTTPS URL |\n| `SUPABASE_SERVICE_ROLE_KEY` | Secret | Server-side database access |\n\nEnable `state.backend: supabase` and run the supplied SQL schema. Never expose the service-role key in browser code. See [Supabase durable state](supabase-state.md).\n\n## Optional WordPress publishing
 
 | GitHub Setting | Type | Purpose |
 |---|---|---|
