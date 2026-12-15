@@ -124,6 +124,7 @@ def test_wikimedia_image_mode_is_supported():
 
 def test_wordpress_platform_requires_category_ids_for_every_allowed_category():
     cfg = valid_config()
+    cfg["content"]["categories"] = ["Guides", "News"]
     cfg["publishing"] = {
         "platform": "wordpress",
         "wordpress": {"category_ids": {"Guides": 3}},
@@ -134,6 +135,7 @@ def test_wordpress_platform_requires_category_ids_for_every_allowed_category():
 
 def test_wordpress_platform_accepts_complete_category_mapping():
     cfg = valid_config()
+    cfg["content"]["categories"] = ["Guides", "News"]
     cfg["publishing"] = {
         "platform": "wordpress",
         "wordpress": {"category_ids": {"Guides": 3, "News": 5}},
