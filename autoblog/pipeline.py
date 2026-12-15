@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from html import escape
 from pathlib import Path
 
 from autoblog.content.generator import generate
@@ -32,7 +33,8 @@ def run(cfg: dict, topic: str | None = None, dry_run: bool = True) -> dict:
 
     Path("out").mkdir(exist_ok=True)
     slug = re.sub(r"[^a-z0-9]+", "-", article["title"].lower()).strip("-")[:70] or "article"
-    preview = f"<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>{article['title']}</title><body><h1>{article['title']}</h1>{article['body_html']}</body></html>"
+    safe_title = escape(article["title"])
+    preview = f"<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>{safe_title}</title><body><h1>{safe_title}</h1>{article['body_html']}</body></html>"
     Path("out", f"{slug}.html").write_text(preview, encoding="utf-8")
     if dry_run:
         return {"status": "dry_run", "title": article["title"], "preview": f"out/{slug}.html"}
