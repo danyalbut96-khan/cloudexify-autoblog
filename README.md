@@ -302,7 +302,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Gemini + RSS + Blogger core
 - [x] Discord webhook notifications
 - [x] Cloudflare Workers AI + R2 cover-image path
-- [ ] Discord slash-command control Worker
+- [x] Discord slash-command control Worker
 - [ ] Anthropic provider and provider fallback
 - [ ] Wikimedia Commons image search and attribution
 - [ ] WordPress and more publishing adapters
