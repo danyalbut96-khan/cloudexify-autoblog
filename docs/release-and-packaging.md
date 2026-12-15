@@ -17,7 +17,11 @@ python -m pip install -e .
 autoblog init
 ```
 
-Anthropic provider support:\n\n    python -m pip install 'cloudexify-autoblog[anthropic]'\n\nCloudflare R2 support:
+Anthropic provider support:
+
+    python -m pip install 'cloudexify-autoblog[anthropic]'
+
+Cloudflare R2 support:
 
 ```bash
 python -m pip install -e ".[cloudflare]"
