@@ -49,6 +49,9 @@ def create_app(token: str | None = None, config_root: str | Path = "config"):
     except ImportError as exc:
         raise RuntimeError("Install the dashboard extra: pip install 'cloudexify-autoblog[dashboard]'.") from exc
 
+    # FastAPI resolves postponed annotations against the endpoint module globals.
+    globals().update({"BackgroundTasks": BackgroundTasks, "Request": Request, "Response": Response})
+
     dashboard_token = token or os.getenv("AUTOBLOG_DASHBOARD_TOKEN", "").strip()
     if not dashboard_token:
         dashboard_token = secrets.token_urlsafe(32)
