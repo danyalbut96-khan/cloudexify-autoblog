@@ -111,3 +111,18 @@ See [Discord](discord.md) and [Cloudflare](cloudflare.md).
 ## Scheduling
 
 Use cron, a systemd timer or Windows Task Scheduler to invoke `autoblog run`. AutoBlog is a one-run process and does not install a persistent daemon. Configure the scheduler to avoid overlapping runs.
+
+
+## Multiple publication profiles
+
+Create one private configuration file per publication:
+
+    autoblog init --config config/profiles/finance.yml
+    autoblog init --config config/profiles/technology.yml
+
+Validate or run a specific profile by passing the same path:
+
+    autoblog validate --config config/profiles/finance.yml
+    autoblog run --config config/profiles/finance.yml --topic "A finance topic" --dry-run
+
+Set a unique state.path for each local profile, or use the Supabase backend with a unique state.supabase.blog_key. Keep config/profiles/ out of version control; it is ignored by Git.
