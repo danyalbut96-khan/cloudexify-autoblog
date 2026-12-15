@@ -98,3 +98,19 @@ def test_enabled_fallback_requires_a_model():
     cfg["llm"]["fallback"] = {"enabled": True, "provider": "anthropic", "model": ""}
     with pytest.raises(ConfigError, match="fallback.model"):
         validate_config(cfg)
+
+
+def test_anthropic_model_override_only_applies_to_anthropic_primary(tmp_path, monkeypatch):
+    import yaml
+
+    cfg = valid_config()
+    cfg["llm"]["provider"] = "anthropic"
+    cfg["llm"]["model"] = "claude-default"
+    config_path = tmp_path / "settings.yml"
+    config_path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-override")
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-override")
+
+    loaded = load_config(config_path)
+
+    assert loaded["llm"]["model"] == "claude-override"
