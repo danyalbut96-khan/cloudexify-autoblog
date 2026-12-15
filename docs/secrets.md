@@ -24,7 +24,17 @@ Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as
 
 Enable Blogger API v3 in [Google Cloud Console](https://console.cloud.google.com/), configure OAuth consent, create an OAuth client, request scope `https://www.googleapis.com/auth/blogger`, and obtain a refresh token for the account that can edit the destination blog.
 
-## Optional WordPress publishing\n\n| GitHub Setting | Type | Purpose |\n|---|---|---|\n| `WORDPRESS_SITE_URL` | Variable | HTTPS WordPress site URL |\n| `WORDPRESS_USERNAME` | Variable | Dedicated WordPress user |\n| `WORDPRESS_APP_PASSWORD` | Secret | WordPress Application Password |\n\nCreate a dedicated Editor user and an Application Password. See [WordPress publishing](wordpress.md).\n\n## Optional Discord notifications
+## Optional WordPress publishing
+
+| GitHub Setting | Type | Purpose |
+|---|---|---|
+| `WORDPRESS_SITE_URL` | Variable | HTTPS WordPress site URL |
+| `WORDPRESS_USERNAME` | Variable | Dedicated WordPress user |
+| `WORDPRESS_APP_PASSWORD` | Secret | WordPress Application Password |
+
+Create a dedicated Editor user and an Application Password. See [WordPress publishing](wordpress.md).
+
+## Optional Discord notifications
 
 | GitHub Secret | Purpose |
 |---|---|
