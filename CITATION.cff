@@ -6,3 +6,4 @@ authors:
   - name: "Cloudexify"
 repository-code: "https://github.com/danyalbut96-khan/cloudexify-autoblog"
 license: MIT
+version: 0.3.0
