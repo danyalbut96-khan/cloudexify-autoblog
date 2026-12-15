@@ -19,7 +19,7 @@ def choose_topic(cfg: dict, topic: str | None = None) -> tuple[str, str]:
         raise RuntimeError("RSS research is disabled; supply --topic to run manually.")
     candidates = collect(research.get("feeds", []),
                          int(research.get("max_age_hours", 72)),
-                         int(research.get("request_timeout_seconds", 20)))
+                         int(research.get("request_timeout_seconds", 20)),\n                         int(research.get("max_candidates", 20)))
     if candidates:
         candidate = candidates[0]
         return candidate.title, f"Source: {candidate.source}\nURL: {candidate.url}\n{candidate.summary}"
