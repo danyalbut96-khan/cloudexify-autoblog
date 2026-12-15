@@ -85,7 +85,7 @@ flowchart TD
 | PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
 | Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Supabase durable state backend | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Multi-blog web dashboard | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
+| Local multi-publication dashboard | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 
 | Dashboard and multi-blog management | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 
@@ -301,7 +301,7 @@ AutoBlog is structured as a standard Python distribution:
 
 - Distribution: `cloudexify-autoblog`
 - CLI executable: `autoblog`
-- Optional extras: `cloudexify-autoblog[cloudflare]`, `cloudexify-autoblog[anthropic]`, `cloudexify-autoblog[all]`
+- Optional extras: `cloudexify-autoblog[cloudflare]`, `cloudexify-autoblog[anthropic]`, `cloudexify-autoblog[dashboard]`, `cloudexify-autoblog[all]`
 - Source and wheel archives: GitHub Release assets
 - PyPI publishing: prepared with GitHub Actions OIDC Trusted Publishing
 
@@ -338,7 +338,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Wikimedia Commons image search and attribution
 - [x] WordPress publishing adapter
 - [x] Supabase durable external state backend
-- [ ] Multi-blog web dashboard
+- [x] Local multi-publication dashboard
 - [ ] First public PyPI release
 
 ## 📚 Documentation
@@ -355,6 +355,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Wikimedia Commons images](docs/wikimedia.md)
 - [WordPress publishing](docs/wordpress.md)
 - [Supabase durable state](docs/supabase-state.md)
+- [Local dashboard](docs/dashboard.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
 - [Troubleshooting](docs/troubleshooting.md)
