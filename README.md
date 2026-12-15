@@ -225,6 +225,12 @@ AutoBlog sends a concise success/failure message with the article title, preview
 
 Guide: [Discord Setup](docs/discord.md).
 
+### WordPress publishing
+
+Set `publishing.platform: wordpress`, map every configured category to its WordPress category ID, and add WORDPRESS_SITE_URL, WORDPRESS_USERNAME and WORDPRESS_APP_PASSWORD to .env or GitHub Actions settings. The adapter creates drafts by default, checks existing post slugs before creating, and supports live publishing when explicitly configured.
+
+Guide: [WordPress publishing](docs/wordpress.md).
+
 ### Wikimedia Commons image sourcing
 
 Set `images.mode: wikimedia` to search for openly licensed images. AutoBlog accepts public-domain, CC0, CC BY and CC BY-SA raster images, rejects non-commercial/no-derivatives licenses, and adds visible creator and license attribution to the article. A JSON attribution record is saved under `out/`.
