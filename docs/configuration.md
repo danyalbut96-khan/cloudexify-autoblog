@@ -8,7 +8,7 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 - `content`: category allow-list, article type, minimum/maximum article length, headings, tone and editorial instructions.
 - `research`: RSS/Atom feed list, maximum age, candidate limit and request timeout.
 - `llm`: Gemini or Anthropic primary provider, model, optional fallback provider/model, output token cap and temperature.
-- `publishing`: Blogger or WordPress; WordPress requires a category-name-to-ID mapping.
+- `publishing`: Blogger or WordPress; WordPress requires a category-name-to-ID mapping.\n- `state`: local JSON (default) or Supabase durable history with a per-publication blog key.
 - `images`: `none`, `cloudflare` or `wikimedia`; Cloudflare generation is optional and Wikimedia Commons adds visible licensing attribution.
 - `quality`: duplicate-title and HTML/content validation policy.
 
