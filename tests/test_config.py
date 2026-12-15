@@ -9,7 +9,7 @@ def valid_config():
                 "niche": "Technology", "timezone": "UTC", "publish_mode": "draft"},
         "content": {"categories": ["Guides"], "default_category": "Guides",
                     "min_words": 100, "max_words": 500},
-        "llm": {"provider": "gemini"},
+        "llm": {"provider": "gemini", "model": "gemini-3.5-flash-lite"},
         "publishing": {"platform": "blogger"},
         "quality": {},
     }
