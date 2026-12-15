@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudexify-autoblog"
+version = "0.1.0"
+description = "Configurable, GitHub Actions-first blog automation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+  "feedparser>=6.0,<7",
+  "google-genai>=1.0,<2",
+  "PyYAML>=6.0,<7",
+  "requests>=2.32,<3",
+  "trafilatura>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9", "ruff>=0.9,<1"]
+
+[project.scripts]
+autoblog = "autoblog.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autoblog*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

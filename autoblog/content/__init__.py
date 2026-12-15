@@ -1,0 +1,1 @@
+"""Article generation and rendering."""
