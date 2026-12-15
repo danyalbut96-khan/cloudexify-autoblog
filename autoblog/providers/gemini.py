@@ -11,8 +11,8 @@ from autoblog.providers.base import ProviderError
 
 
 class GeminiProvider:
-    def __init__(self, model: str = "gemini-2.5-flash", api_key: str | None = None):
-        key = api_key or os.getenv("GEMINI_API_KEY")
+    def __init__(self, model: str = "gemini-3.5-flash-lite", api_key: str | None = None):
+        key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
         if not key:
             raise ProviderError("GEMINI_API_KEY is required for Gemini.")
         self.client = genai.Client(api_key=key)
