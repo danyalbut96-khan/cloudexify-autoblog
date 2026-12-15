@@ -33,7 +33,7 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 ## Why AutoBlog?
 
 - **Niche-independent:** technology, education, travel, food, business, finance or your own subject.
-- **Two execution modes:** GitHub Actions and a local terminal CLI.
+- **Three deployment paths:** local Windows 10/11, local Linux distributions, or GitHub Actions with optional Cloudflare services.
 - **Configuration-first:** publication name, niche, audience, language, tone, categories, feeds and publishing mode are not hard-coded.
 - **AI-assisted writing:** Gemini provider with structured article output.
 - **Research input:** RSS/Atom feed collection or a manually supplied topic.
@@ -133,6 +133,14 @@ To activate an existing virtual environment manually:
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
+
+### Linux installation
+
+Ubuntu, Debian, Fedora, Arch and other distributions with Python 3.11+ can use the portable Linux installer:
+
+    bash scripts/install-linux.sh
+
+Skip optional Cloudflare packages with --skip-cloudflare. See the [Linux installation guide](docs/linux.md) for distribution prerequisites and manual installation.
 
 ### Configure credentials
 
@@ -304,7 +312,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 ## 📚 Documentation
 
 - [Architecture](docs/architecture.md)
-- [Installation](docs/installation.md)
+- [Installation overview](docs/installation.md)
+- [Windows installation](docs/windows.md)
+- [Linux installation](docs/linux.md)
 - [Local CLI](docs/local-cli.md)
 - [Configuration](docs/configuration.md)
 - [API keys and secrets](docs/secrets.md)
