@@ -141,3 +141,16 @@ def test_wordpress_platform_accepts_complete_category_mapping():
         "wordpress": {"category_ids": {"Guides": 3, "News": 5}},
     }
     validate_config(cfg)
+
+
+def test_supabase_state_backend_requires_a_blog_key():
+    cfg = valid_config()
+    cfg["state"] = {"backend": "supabase", "supabase": {"blog_key": ""}}
+    with pytest.raises(ConfigError, match="blog_key"):
+        validate_config(cfg)
+
+
+def test_supabase_state_backend_accepts_blog_key_and_table():
+    cfg = valid_config()
+    cfg["state"] = {"backend": "supabase", "supabase": {"blog_key": "finance", "table": "autoblog_state"}}
+    validate_config(cfg)
