@@ -232,12 +232,15 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
     print("\nNext steps:")
     print(f"  1. Review settings: {target}")
     print(f"  2. Add the selected AI provider API key to {env_target} if you skipped it.")
+    next_step = 3
     if config.get("publishing", {}).get("platform") == "wordpress":
-        print(f"  3. Add WORDPRESS_SITE_URL, WORDPRESS_USERNAME and WORDPRESS_APP_PASSWORD to {env_target}.")
+        print(f"  {next_step}. Add WORDPRESS_SITE_URL, WORDPRESS_USERNAME and WORDPRESS_APP_PASSWORD to {env_target}.")
+        next_step += 1
     if config.get("state", {}).get("backend") == "supabase":
-        print(f"  4. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to {env_target}.")
-    print("  4. Run: autoblog validate")
-    print('  5. Preview: autoblog run --topic "Your first article topic" --dry-run')
+        print(f"  {next_step}. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to {env_target}.")
+        next_step += 1
+    print(f"  {next_step}. Run: autoblog validate")
+    print("  {}. Preview: autoblog run --topic \"Your first article topic\" --dry-run".format(next_step + 1))
     return 0
 
 
