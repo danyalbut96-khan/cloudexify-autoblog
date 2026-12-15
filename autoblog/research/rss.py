@@ -60,4 +60,4 @@ def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20,\n    
                                    summary, stamp, int(feed.get("weight", 1))))
     found.sort(key=lambda item: (item.weight, item.published or datetime.min.replace(tzinfo=UTC)),
                reverse=True)
-    return found
+    return found[:max(1, int(max_candidates))]
