@@ -118,9 +118,21 @@ def run(cfg: dict, topic: str | None = None, dry_run: bool = True) -> dict:
             result["image"] = image_path
         return result
 
-    from autoblog.publishing.blogger import BloggerPublisher
     mode = cfg["app"]["publish_mode"]
-    result = BloggerPublisher().publish(article, draft=(mode == "draft"))
+    publishing = cfg["publishing"]
+    if publishing.get("platform", "blogger") == "wordpress":
+        from autoblog.publishing.wordpress import WordPressPublisher
+
+        wordpress = publishing.get("wordpress", {})
+        publisher = WordPressPublisher(
+            category_ids=wordpress.get("category_ids", {}),
+            tag_ids=wordpress.get("tag_ids", {}),
+        )
+    else:
+        from autoblog.publishing.blogger import BloggerPublisher
+
+        publisher = BloggerPublisher()
+    result = publisher.publish(article, draft=(mode == "draft"))
     state.record(article, result)
     return {"status": result["status"], "title": article["title"],
             "url": result.get("post", {}).get("url"), "image": str(image_path) if image_path else None}
