@@ -58,7 +58,7 @@ def validate_article(article: dict, cfg: dict, existing_titles: set[str] | None 
     low, high = int(cfg["content"]["min_words"]), int(cfg["content"]["max_words"])
     if not low <= len(words) <= high:
         errors.append(f"Article has {len(words)} words; expected {low}–{high}.")
-    headings = len(re.findall(r"<h2(?:\s|>)", article["body_html"], flags=re.I))
+    headings = len(re.findall(r"<h2(?:\s|>)", article["body_html"], flags=re.IGNORECASE))
     if headings < int(cfg["content"].get("min_headings", 3)):
         errors.append(f"Article has {headings} H2 headings; expected at least {cfg['content'].get('min_headings', 3)}.")
     known = {item.strip().casefold() for item in (existing_titles or set())}
