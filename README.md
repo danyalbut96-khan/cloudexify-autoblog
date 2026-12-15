@@ -207,13 +207,13 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 |---|---|
 | `GEMINI_API_KEY` | Gemini article generation |
 | `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
-| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |
+| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |\n| `SUPABASE_SERVICE_ROLE_KEY` | Durable Supabase state backend |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
 | `BLOGGER_REFRESH_TOKEN` | Blogger publishing |
 
-Only the selected provider's API key is required for a dry-run; configure both keys when automatic fallback is enabled. Blogger OAuth credentials or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables and `WORDPRESS_APP_PASSWORD` as a Secret.
+Only the selected provider's API key is required for a dry-run; configure both keys when automatic fallback is enabled. Blogger OAuth credentials or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables and `WORDPRESS_APP_PASSWORD` as a Secret. For Supabase, set `SUPABASE_URL` as a Variable and `SUPABASE_SERVICE_ROLE_KEY` as a Secret.
 
 ## 🔌 Optional integrations
 
@@ -224,6 +224,12 @@ Create a channel webhook in Discord (**Edit Channel → Integrations → Webhook
 AutoBlog sends a concise success/failure message with the article title, preview path or published URL. Notifications are optional and do not block publishing if Discord is unavailable.
 
 Guide: [Discord Setup](docs/discord.md).
+
+### Supabase durable state
+
+The default local JSON history is suitable for one machine. For durable duplicate-title history across GitHub Actions runs or multiple publication profiles, set `state.backend: supabase` and configure a unique `state.supabase.blog_key`. The service-role key stays in .env or GitHub Actions Secrets and is never exposed to a browser.
+
+Guide: [Supabase durable state](docs/supabase-state.md).
 
 ### WordPress publishing
 
