@@ -4,7 +4,5 @@ title: "Cloudexify AutoBlog"
 type: software
 authors:
   - name: "Cloudexify"
-version: 0.2.0
-date-released: 2026-12-15
 repository-code: "https://github.com/danyalbut96-khan/cloudexify-autoblog"
 license: MIT
