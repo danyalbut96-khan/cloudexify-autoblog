@@ -41,7 +41,7 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 - **Preview before publishing:** dry-run HTML output and generated image artifacts.
 - **Blogger publishing:** OAuth-based draft or live publishing with duplicate lookup and permalink verification.
 - **Optional Discord alerts:** receive successful-run and failure notifications.
-- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.\n- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
+- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.\n- **Optional Wikimedia Commons images:** source public-domain/CC0/CC BY/CC BY-SA images with visible creator and license attribution.\n- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
 - **Extensible Python package:** install, import, customize, fork and build your own product.
 
 ## Architecture
@@ -79,6 +79,7 @@ flowchart TD
 | Discord webhook notifications | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare Workers AI cover images | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare R2 storage and public URL verification | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Wikimedia Commons openly licensed image sourcing with attribution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
 | Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 
@@ -265,7 +266,7 @@ All publication-specific values belong in `config/settings.yml`. Keep secrets in
 | `research.feeds` | RSS/Atom source URLs |
 | `llm.provider`, `llm.model` | Primary AI provider and model identifier |
 | `llm.fallback` | Optional secondary provider and model for automatic failover |
-| `images.mode` | `none` or `cloudflare` |
+| `images.mode` | `none`, `cloudflare` or `wikimedia` |
 
 Full guide: [Configuration](docs/configuration.md).
 
@@ -309,7 +310,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Cloudflare Workers AI + R2 cover-image path
 - [x] Discord slash-command control Worker
 - [x] Anthropic provider and automatic failover
-- [ ] Wikimedia Commons image search and attribution
+- [x] Wikimedia Commons image search and attribution
 - [ ] WordPress and more publishing adapters
 - [ ] Durable external state backend and multi-blog dashboard
 - [ ] First public PyPI release
@@ -324,7 +325,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Configuration](docs/configuration.md)
 - [API keys and secrets](docs/secrets.md)
 - [Discord notifications and slash-command Worker](docs/discord.md)
-- [Cloudflare](docs/cloudflare.md)
+- [Cloudflare](docs/cloudflare.md)\n- [Wikimedia Commons images](docs/wikimedia.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
 - [Troubleshooting](docs/troubleshooting.md)
