@@ -31,7 +31,7 @@ async function verifyDiscordRequest(request, body, publicKey) {
   }
 }
 
-function optionsMap(interaction) {
+export function optionsMap(interaction) {
   const result = {};
   for (const item of interaction.data?.options || []) {
     if (item.type === 1) {
@@ -44,11 +44,11 @@ function optionsMap(interaction) {
   return result;
 }
 
-function ephemeral(content) {
+export function ephemeral(content) {
   return { type: 4, data: { content: String(content).slice(0, 1900), flags: 64 } };
 }
 
-function isModerator(interaction) {
+export function isModerator(interaction) {
   const permissions = BigInt(interaction.member?.permissions || "0");
   const ADMINISTRATOR = 0x8n;
   const MANAGE_GUILD = 0x20n;
@@ -108,7 +108,7 @@ async function executeDeferred(interaction, env) {
   if (options.subcommand === "status") {
     const data = await githubRequest(env,
       "/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO +
-      "/actions/runs?branch=main&per_page=1");
+      "/actions/workflows/" + env.GITHUB_WORKFLOW + "/runs?branch=main&per_page=1");
     const latest = data.workflow_runs?.[0];
     if (!latest) return updateOriginal(interaction, env, "No AutoBlog workflow runs were found yet.");
     const status = latest.status === "completed" ? latest.conclusion : latest.status;
