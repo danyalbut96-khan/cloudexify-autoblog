@@ -15,7 +15,24 @@ AutoBlog supports two execution modes: GitHub Actions and local terminal. Both u
 
 Scheduled runs follow the cron in `.github/workflows/autoblog.yml` and the configured publish mode. Manual runs default to dry-run. GitHub cron uses UTC.
 
-## Local installation from Git
+## Local installation on Windows 10/11
+
+Use the PowerShell installer in the repository:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    .\scripts\install-windows.ps1
+
+See [Windows installation](windows.md) for options and troubleshooting.
+
+## Local installation on Linux distributions
+
+The portable Bash installer supports Linux distributions with Python 3.11+ and venv:
+
+    bash scripts/install-linux.sh
+
+See [Linux installation](linux.md) for Ubuntu/Debian, Fedora, Arch and manual setup.
+
+## Manual local installation from Git
 
 Python 3.11 or newer:
 
