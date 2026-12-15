@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install .
-          if grep -Eq '^[[:space:]]*mode:[[:space:]]*cloudflare' config/settings.yml; then
+          if grep -Eq 'mode:.*cloudflare' config/settings.yml; then
             python -m pip install '.[cloudflare]'
           fi
           if grep -Eq '^[[:space:]]*provider:[[:space:]]*["\x27]?anthropic' config/settings.yml; then
