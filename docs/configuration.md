@@ -8,7 +8,7 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 - `content`: category allow-list, article type, minimum/maximum article length, headings, tone and editorial instructions.
 - `research`: RSS/Atom feed list, maximum age, candidate limit and request timeout.
 - `llm`: Gemini or Anthropic primary provider, model, optional fallback provider/model, output token cap and temperature.
-- `publishing`: currently Blogger.
+- `publishing`: Blogger or WordPress; WordPress requires a category-name-to-ID mapping.
 - `images`: `none`, `cloudflare` or `wikimedia`; Cloudflare generation is optional and Wikimedia Commons adds visible licensing attribution.
 - `quality`: duplicate-title and HTML/content validation policy.
 
@@ -17,7 +17,7 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 - `app.publish_mode`: `draft` or `live`.
 - `llm.provider`: `gemini` or `anthropic`.
 - `llm.fallback.enabled`: `true` or `false`; when enabled, configure a different provider and its model.
-- `publishing.platform`: `blogger`.
+- `publishing.platform`: `blogger` or `wordpress`.\n- `publishing.wordpress.category_ids`: required mapping for every configured content category when WordPress is selected.
 - `images.mode`: `none`, `cloudflare` or `wikimedia`.
 
 The application rejects unsupported providers and publishing platforms instead of silently ignoring them. Keep draft mode until Blogger publishing has been tested.
