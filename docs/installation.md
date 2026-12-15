@@ -5,7 +5,7 @@ AutoBlog supports two execution modes: GitHub Actions and local terminal. Both u
 ## GitHub Actions
 
 1. Fork the repository.
-2. Copy `config/settings.example.yml` to `config/settings.yml` and customize it.
+2. Customize the tracked `config/settings.example.yml`; the workflow copies it to the ignored runtime `config/settings.yml` automatically.
 3. Add the required secrets described in [secrets.md](secrets.md).
 4. Open **Actions → AutoBlog → Run workflow**.
 5. Keep the default `dry_run=true` for the first run.
@@ -54,6 +54,8 @@ Windows PowerShell activation:
 
 ## Install optional integrations
 
+Anthropic, Cloudflare and the dashboard are optional extras. The Linux and Windows installers include the optional integration bundle by default; use the individual extras for manual installation.
+
 Cloudflare R2 requires the optional extra:
 
 ```bash
@@ -62,7 +64,7 @@ python -m pip install -e ".[cloudflare]"
 
 ## Local configuration and credentials
 
-`autoblog init` creates `config/settings.yml` and an owner-readable `.env` template. Add your Gemini key and any optional Blogger, Discord or Cloudflare values to `.env`. The CLI loads `.env` automatically. Never commit it.
+`autoblog init` creates `config/settings.yml` and an owner-readable `.env` template. Add the selected AI provider key and any optional Blogger, WordPress, Discord, Cloudflare, Supabase or dashboard values to `.env`. The CLI loads `.env` automatically. Never commit it.
 
 ```bash
 autoblog validate
