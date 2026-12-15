@@ -41,7 +41,7 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 - **Preview before publishing:** dry-run HTML output and generated image artifacts.
 - **Blogger publishing:** OAuth-based draft or live publishing with duplicate lookup and permalink verification.
 - **Optional Discord alerts:** receive successful-run and failure notifications.
-- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
+- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.\n- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
 - **Extensible Python package:** install, import, customize, fork and build your own product.
 
 ## Architecture
