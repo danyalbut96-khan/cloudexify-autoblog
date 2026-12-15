@@ -1,10 +1,10 @@
 # Architecture
 
-Cloudexify AutoBlog is a single Python application with two supported execution environments: a short-lived GitHub Actions runner or a local Python process. Both call the same CLI, configuration loader and pipeline.
+Cloudexify AutoBlog is a single Python application with three supported deployment paths: local Windows 10/11, local Linux distributions, or a short-lived GitHub Actions runner. All use the same Python package, configuration loader and pipeline. Both call the same CLI, configuration loader and pipeline.
 
 ```mermaid
 flowchart TD
-  A[GitHub Actions / Local CLI] --> B[Load YAML + environment]
+  A[GitHub Actions / Windows CLI / Linux CLI] --> B[Load YAML + environment]
   B --> C[RSS research or manual topic]
   C --> D[Gemini provider]
   D --> E[Article quality and safe HTML]
@@ -36,7 +36,7 @@ flowchart TD
 ## Execution modes
 
 - **GitHub Actions:** scheduled/manual workflow. GitHub Secrets and Variables are mapped into the process environment. The workflow uses read-only repository permissions; it does not push generated state back to `main`.
-- **Local:** `autoblog run` executes once, writes preview files under `out/`, and stores local state in `data/state.json`.
+- **Local Windows:** PowerShell installer and isolated virtual environment; the CLI writes previews under `out/` and stores state in `data/state.json`.\n- **Local Linux:** distribution-independent Bash installer with the same Python CLI, configuration and pipeline.
 - **Local scheduler:** users may call the CLI through cron, systemd timers or Windows Task Scheduler. No daemon is installed.
 
 Blogger title lookup is performed before a create request. An ambiguous timed-out create is not automatically replayed. Blogger is the remote duplicate authority across independent GitHub runners.
