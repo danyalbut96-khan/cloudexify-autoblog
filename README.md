@@ -77,13 +77,13 @@ flowchart TD
 | Cloudflare Workers AI cover images | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare R2 storage and public URL verification | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
-| Discord slash-command control Worker | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
+| Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Anthropic provider and automatic failover | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 | Wikimedia Commons sourcing | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 | WordPress and additional publishing adapters | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 | Dashboard and multi-blog management | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 
-The status table distinguishes shipped functionality from future work. Optional integrations are not required to run the core engine.
+The status table distinguishes shipped functionality from future work. Optional integrations are not required to run the core engine. The slash-command Worker is a separate Cloudflare deployment.
 
 ## 🚀 Quick start
 
@@ -293,7 +293,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Local CLI](docs/local-cli.md)
 - [Configuration](docs/configuration.md)
 - [API keys and secrets](docs/secrets.md)
-- [Discord](docs/discord.md)
+- [Discord notifications and slash-command Worker](docs/discord.md)
 - [Cloudflare](docs/cloudflare.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
