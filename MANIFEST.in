@@ -1,6 +1,0 @@
-include README.md
-include LICENSE
-include LICENSE-THIRD-PARTY.md
-include CHANGELOG.md
-include CITATION.cff
-recursive-include autoblog/templates *.yml *.example

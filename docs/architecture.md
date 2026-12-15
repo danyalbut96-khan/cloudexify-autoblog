@@ -1,65 +1,42 @@
 # Architecture
 
-Cloudexify AutoBlog is a single Python application with two supported execution environments: a short-lived GitHub Actions runner or a local Python process. Both call the same CLI, configuration loader and pipeline.
+Cloudexify AutoBlog uses short-lived GitHub Actions runners. No VPS, daemon, or always-on server is required.
 
 ```mermaid
 flowchart TD
-  A[GitHub Actions / Local CLI] --> B[Load YAML + environment]
-  B --> C[RSS research or manual topic]
-  C --> D[Gemini provider]
-  D --> E[Article quality and safe HTML]
-  E --> F{Image mode}
-  F -->|none| G[Preview / Blogger]
-  F -->|Cloudflare| H[Workers AI image]
-  H --> I{Dry run?}
-  I -->|Yes| J[Local image artifact]
-  I -->|No| K[R2 upload + public URL verification]
-  K --> G
-  G --> L[Discord webhook notification]
+  A[GitHub Actions schedule or manual run] --> B[Load and validate configuration]
+  B --> C[Collect RSS candidates or use manual topic]
+  C --> D[Gemini content generation]
+  D --> E[HTML, length, category and duplicate checks]
+  E -->|Pass| F{Dry run?}
+  E -->|Fail| X[Stop and report]
+  F -->|Yes| G[Write HTML preview artifact]
+  F -->|No| H[Blogger OAuth and duplicate lookup]
+  H --> I[Create Blogger draft or live post]
+  I --> J[Verify permalink and persist state]
 ```
 
-## Modules
+## Runtime boundaries
 
-| Module | Responsibility |
-|---|---|
-| `autoblog.cli` | Local CLI commands: init, validate, run |
-| `autoblog.config` | YAML loading and configuration validation |
-| `autoblog.research` | RSS/Atom topic discovery |
-| `autoblog.providers` | AI provider adapters (Gemini currently supported) |
-| `autoblog.content` | Prompt construction and article generation |
-| `autoblog.quality` | Content and HTML validation |
-| `autoblog.images` | Optional Cloudflare Workers AI and R2 support |
-| `autoblog.publishing` | Publishing adapters (Blogger currently supported) |
-| `autoblog.notify` | Optional Discord webhook notifications |
-| `autoblog.state` | Local duplicate history and publish state |
+- **Primary runtime:** GitHub Actions.
+- **Local runtime:** development, tests and debugging.
+- **State:** JSON under `data/`; state files are excluded from version control by default.
+- **Secrets:** injected from GitHub Actions Secrets and never stored in YAML or committed files.
 
-## Execution modes
-
-- **GitHub Actions:** scheduled/manual workflow. GitHub Secrets and Variables are mapped into the process environment. The workflow uses read-only repository permissions; it does not push generated state back to `main`.
-- **Local:** `autoblog run` executes once, writes preview files under `out/`, and stores local state in `data/state.json`.
-- **Local scheduler:** users may call the CLI through cron, systemd timers or Windows Task Scheduler. No daemon is installed.
-
-Blogger title lookup is performed before a create request. An ambiguous timed-out create is not automatically replayed. Blogger is the remote duplicate authority across independent GitHub runners.
-
-## Optional services
-
-- Discord webhook: success/failure notifications.
-- Cloudflare Workers AI: cover image generation.
-- Cloudflare R2: stable public storage for images embedded in live posts.
-
-None of these optional services are required for the core pipeline.
-
-## Current support boundary
+## Current MVP support
 
 | Capability | Status |
 |---|---|
-| Local CLI and Python package | Implemented |
-| GitHub Actions | Implemented |
-| RSS/Atom + Gemini + Blogger | Implemented |
-| Discord webhook notifications | Implemented |
-| Cloudflare Workers AI + R2 | Implemented |
-| Discord slash-command Worker | Planned |
-| Anthropic fallback | Planned |
-| Wikimedia Commons source search | Planned |
-| WordPress and more platforms | Planned |
-| Shared external state store / multi-tenant dashboard | Planned |
+| Configurable niche, audience, language, categories and timezone | Implemented |
+| RSS collection and topic selection | Implemented |
+| Gemini JSON article generation | Implemented |
+| Deterministic content quality checks | Implemented |
+| HTML preview / dry run | Implemented |
+| Blogger OAuth publishing and duplicate-title lookup | Implemented |
+| GitHub Actions CI and scheduled/manual entry point | Implemented |
+| Anthropic provider and provider failover | Planned |
+| Wikimedia / Cloudflare image adapters | Planned |
+| R2 storage | Planned |
+| Discord notifications and control commands | Planned |
+| Operations dashboard | Planned |
+| Multi-platform publishing adapters | Planned |

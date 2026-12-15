@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -34,9 +34,3 @@ jobs:
         run: pytest -q
       - name: Lint
         run: ruff check autoblog tests main.py --output-format=github
-      - name: Build and validate Python distributions
-        run: |
-          python -m build
-          python -m twine check --strict dist/*
-      - name: Validate Discord Worker syntax
-        run: node --check discord-worker/src/index.js && node --check discord-worker/scripts/register-commands.mjs

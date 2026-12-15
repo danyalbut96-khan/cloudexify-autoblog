@@ -1,55 +1,33 @@
 # Installation
 
-AutoBlog supports two execution modes: GitHub Actions and local terminal. Both use the same config and Python engine.
+## GitHub Actions (recommended)
 
-## GitHub Actions
-
-1. Fork the repository.
-2. Copy `config/settings.example.yml` to `config/settings.yml` and customize it.
-3. Add the required secrets described in [secrets.md](secrets.md).
+1. Fork this repository.
+2. In your fork, create `config/settings.yml` by copying `config/settings.example.yml` and customize it.
+3. Add the required GitHub Actions secrets described in [secrets.md](secrets.md).
 4. Open **Actions → AutoBlog → Run workflow**.
-5. Keep the default `dry_run=true` for the first run.
-6. Download and inspect the `autoblog-preview` artifact.
-7. Set `app.publish_mode: draft` and test Blogger publishing.
-8. Switch to `live` only after you have reviewed a successful draft.
+5. Start with `dry_run=true` and inspect the generated HTML artifact.
+6. Configure Blogger credentials and set `app.publish_mode: draft` for the first publishing test.
+7. Only switch to `live` after checking the resulting Blogger draft and workflow logs.
 
-Scheduled runs follow the cron in `.github/workflows/autoblog.yml` and the configured publish mode. Manual runs default to dry-run. GitHub cron uses UTC.
+GitHub scheduled workflows run in UTC and may start later than the exact scheduled minute. Set the cron expression in `.github/workflows/autoblog.yml` to match your publishing plan.
 
-## Local installation from Git
+## Local development
 
-Python 3.11 or newer:
+Requires Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/danyalbut96-khan/cloudexify-autoblog.git
-cd cloudexify-autoblog
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e .
-autoblog init
+python -m pip install -r requirements.txt -r requirements-dev.txt
+cp config/settings.example.yml config/settings.yml
+cp .env.example .env
 ```
 
-Windows PowerShell activation:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-## Install optional integrations
-
-Cloudflare R2 requires the optional extra:
+Export credentials before running the CLI. The project does not automatically load `.env` files.
 
 ```bash
-python -m pip install -e ".[cloudflare]"
+export GEMINI_API_KEY="..."
+python main.py --topic "A topic relevant to my publication" --dry-run
+pytest -q
 ```
-
-## Local configuration and credentials
-
-`autoblog init` creates `config/settings.yml` and an owner-readable `.env` template. Add your Gemini key and any optional Blogger, Discord or Cloudflare values to `.env`. The CLI loads `.env` automatically. Never commit it.
-
-```bash
-autoblog validate
-autoblog run --topic "A topic relevant to my publication" --dry-run
-```
-
-For the complete local command list, see [local-cli.md](local-cli.md).

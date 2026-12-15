@@ -1,57 +1,44 @@
 # API keys and GitHub Actions secrets
 
-For local execution, put values in the ignored `.env` file created by `autoblog init`. For GitHub Actions, open **Settings → Secrets and variables → Actions**.
-
-Never paste real keys into source files, issues, pull requests, screenshots or workflow logs.
+Create secrets under **Repository → Settings → Secrets and variables → Actions → New repository secret**. Never paste real keys into source files, issues, pull requests, screenshots or workflow logs.
 
 ## Required for generation
 
-| GitHub Secret | Purpose |
+| Secret | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | Gemini API access |
 
-Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as `GEMINI_API_KEY`.
-
 ## Required for Blogger publishing
 
-| GitHub Secret | Purpose |
+| Secret | Purpose |
 |---|---|
 | `BLOGGER_BLOG_ID` | Destination Blogger blog ID |
 | `BLOGGER_CLIENT_ID` | Google OAuth client ID |
 | `BLOGGER_CLIENT_SECRET` | Google OAuth client secret |
 | `BLOGGER_REFRESH_TOKEN` | OAuth refresh token with Blogger access |
 
-Enable Blogger API v3 in [Google Cloud Console](https://console.cloud.google.com/), configure OAuth consent, create an OAuth client, request scope `https://www.googleapis.com/auth/blogger`, and obtain a refresh token for the account that can edit the destination blog.
+## Create a Gemini API key
 
-## Optional Discord notifications
+1. Open [Google AI Studio](https://aistudio.google.com/).
+2. Sign in and create an API key in the API key section.
+3. Store the value as the GitHub Actions secret `GEMINI_API_KEY`.
+4. Do not commit the key or add it to `settings.yml`.
 
-| GitHub Secret | Purpose |
-|---|---|
-| `DISCORD_WEBHOOK_URL` | Webhook for success/failure notifications |
+Check current provider pricing, quotas, regional availability and terms before enabling scheduled generation.
 
-Create it in Discord under **Edit Channel → Integrations → Webhooks**. Treat the URL as a password.
+## Blogger API and OAuth
 
-## Optional Cloudflare Workers AI
+1. In [Google Cloud Console](https://console.cloud.google.com/), create or select a project.
+2. Enable **Blogger API v3**.
+3. Configure the OAuth consent screen for the intended account and testing/production status.
+4. Create an OAuth client ID for a desktop application.
+5. Request the Blogger scope: `https://www.googleapis.com/auth/blogger`.
+6. Obtain a refresh token for the Google account that owns or can edit the target blog.
+7. Find the blog ID using the Blogger API or Blogger settings.
+8. Add the four Blogger values as GitHub Actions secrets.
 
-| GitHub Setting | Type | Purpose |
-|---|---|---|
-| `CLOUDFLARE_ACCOUNT_ID` | Variable | Cloudflare account identifier |
-| `CLOUDFLARE_API_TOKEN` | Secret | Workers AI inference token |
-| `CF_IMAGE_MODEL` | Variable | Optional model override |
-
-## Optional Cloudflare R2
-
-| GitHub Setting | Type | Purpose |
-|---|---|---|
-| `R2_ACCESS_KEY_ID` | Secret | S3-compatible access key |
-| `R2_SECRET_ACCESS_KEY` | Secret | S3-compatible secret |
-| `R2_BUCKET_NAME` | Variable | Bucket name |
-| `R2_PUBLIC_BASE_URL` | Variable | HTTPS public bucket/custom-domain base URL |
-
-Use a bucket-scoped R2 token with object read/write permissions. Follow [Cloudflare setup](cloudflare.md).
+Keep the OAuth client secret and refresh token private. If a token is exposed, revoke it and create a new one.
 
 ## Variables versus secrets
 
-Credentials, API keys, OAuth refresh tokens, webhook URLs and access keys belong in **Secrets**. Account IDs, model identifiers, bucket names and public base URLs are non-sensitive and belong in **Variables**.
-
-The core pipeline does not require Discord or Cloudflare. Do not configure optional credentials unless you enable those integrations.
+Use GitHub **Variables** for non-sensitive configuration only. Credentials, API keys, refresh tokens and webhook URLs belong in **Secrets**.

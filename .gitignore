@@ -8,9 +8,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
-config/settings.yml
 data/*.json
 !data/.gitkeep
-!data/state.example.json
+!data/state.json
 out/
 .DS_Store
