@@ -5,11 +5,11 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 ## What users can edit
 
 - `app`: publication name, audience, niche, language, timezone and publish mode.
-- `content`: category allow-list, article length, headings, tone and editorial instructions.
+- `content`: category allow-list, article type, minimum/maximum article length, headings, tone and editorial instructions.
 - `research`: RSS/Atom feed list, maximum age, candidate limit and request timeout.
 - `llm`: Gemini provider, model, output token cap and temperature.
 - `publishing`: currently Blogger.
-- `images`: `none` or `cloudflare`; Cloudflare image generation is optional.
+- `images`: `none` or `cloudflare`; Cloudflare image generation is optional and its model is user-configurable.
 - `quality`: duplicate-title and HTML/content validation policy.
 
 ## Supported values
