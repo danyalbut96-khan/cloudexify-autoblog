@@ -1,65 +1,74 @@
-# Linux installation
+# Linux installation (Bash)
 
-Cloudexify AutoBlog uses a platform-independent Python package. The supported Linux baseline is Python 3.11+; the installer does not depend on a particular desktop environment or distribution.
+The local installer supports Linux distributions with Python 3.11+, the standard venv module and Bash. It does not require Ubuntu specifically and does not use sudo.
 
 ## Requirements
 
-- A supported Linux distribution with Python 3.11 or newer.
-- Python virtual-environment support (venv) and pip.
-- Internet access for package installation and API requests.
+- Any maintained Linux distribution.
+- Python 3.11 or newer.
+- Python venv support.
+- Bash and internet access.
 
-Install Python and venv using your distribution's package manager. For example:
+On Ubuntu/Debian, install the venv package if needed:
 
-- Ubuntu/Debian: sudo apt install python3 python3-venv python3-pip
-- Fedora: sudo dnf install python3 python3-pip
-- Arch: sudo pacman -S python python-pip
+    sudo apt update
+    sudo apt install python3 python3-venv python3-pip
 
-Package names and available Python versions vary by distribution. Confirm with python3 --version.
+On Fedora:
+
+    sudo dnf install python3 python3-pip
+
+On Arch Linux:
+
+    sudo pacman -S python python-pip
 
 ## Automated installation
 
 From the cloned repository:
 
-    git clone https://github.com/danyalbut96-khan/cloudexify-autoblog.git
-    cd cloudexify-autoblog
     bash scripts/install-linux.sh
 
-The installer checks Python, creates an isolated .venv, installs AutoBlog and optional Cloudflare dependencies, then starts setup and validation.
+The installer selects Python 3.13, 3.12, 3.11 or python3 (in that order), verifies the minimum version, creates .venv, installs the optional integration bundle, runs the setup wizard and validates the configuration.
 
-Skip Cloudflare dependencies:
+Skip Cloudflare packages while retaining Anthropic and dashboard extras:
 
     bash scripts/install-linux.sh --skip-cloudflare
 
-Install without the interactive setup wizard:
+Install packages without running the setup wizard:
 
     bash scripts/install-linux.sh --skip-setup
 
 ## Manual installation
 
     python3 -m venv .venv
-    . .venv/bin/activate
-    python -m pip install --upgrade pip
-    python -m pip install .
-    autoblog init
-    autoblog validate
+    .venv/bin/python -m pip install --upgrade pip
+    .venv/bin/python -m pip install .
+    .venv/bin/autoblog init
+    .venv/bin/autoblog validate
 
-For Cloudflare Workers AI image generation and R2:
+Activate the environment with:
 
+    source .venv/bin/activate
+
+Install optional extras individually if needed:
+
+    python -m pip install '.[anthropic]'
     python -m pip install '.[cloudflare]'
+    python -m pip install '.[dashboard]'
 
 ## Run and schedule
 
-    autoblog run --topic "A topic for my publication" --dry-run
+    .venv/bin/autoblog run --topic "A topic for my publication" --dry-run
+    .venv/bin/autoblog dashboard
 
-Use cron or a systemd timer for recurring runs. AutoBlog executes one cycle and exits; it does not install a background daemon. Prevent overlapping jobs.
-
-## Configuration and secrets
-
-The setup wizard creates config/settings.yml and a private .env template. Put API keys and OAuth credentials in .env, not YAML. Review configuration.md, secrets.md, and local-cli.md.
+Use cron or a systemd timer for recurring runs. AutoBlog runs one job and exits; configure your scheduler to avoid overlapping jobs.
 
 ## Troubleshooting
 
-- Missing venv: install your distribution's Python venv package.
-- Python too old: install Python 3.11+ and rerun the installer.
-- Permission denied: run the script through bash scripts/install-linux.sh; do not run the application as root.
-- Native package installation errors: install the Python development headers and build tools required by your distribution, then retry.
+- Missing venv module: install your distribution's Python venv package, then rerun the installer.
+- Python version too old: install Python 3.11+ and ensure it is available as python3.11, python3.12, python3.13 or python3.
+- Permission denied: invoke the script with bash scripts/install-linux.sh; it does not need executable permission.
+- Model/API failures: check the selected provider's API key and model ID in .env and config/settings.yml.
+- Cloudflare image errors: install the cloudflare extra and configure the Cloudflare account ID and API token.
+
+Keep .env, config/settings.yml and config/profiles/ private. Never commit API keys or service-role credentials.
