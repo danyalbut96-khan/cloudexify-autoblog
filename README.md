@@ -64,7 +64,7 @@ flowchart TD
 
 ## Feature matrix
 
-| Capability | 0.2.0 |
+| Capability | 0.2.0a1 (development) |
 |---|---|
 | Generic publication configuration | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Local Python CLI and package entry point | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
