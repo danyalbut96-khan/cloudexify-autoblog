@@ -1,6 +1,6 @@
 # Configuration
 
-Run `autoblog init` for an interactive first-time setup. The wizard writes `config/settings.yml` and can securely collect your Gemini API key into `.env`. For unattended setup, use `autoblog init --defaults`.
+Run `autoblog init` for an interactive first-time setup. The wizard writes `config/settings.yml` and can securely collect the API key for the selected primary provider and optional fallback into `.env`. For unattended setup, use `autoblog init --defaults`.
 
 ## What users can edit
 
@@ -26,7 +26,7 @@ The application rejects unsupported providers and publishing platforms instead o
 
 Secrets are loaded from the local `.env` file or injected by GitHub Actions:
 
-- `GEMINI_API_KEY` — required for generation.
+- `GEMINI_API_KEY` — required when Gemini is selected as primary or fallback.
 - `GEMINI_MODEL` — optional Gemini model override when Gemini is the primary provider.
 - `ANTHROPIC_API_KEY` — required when Anthropic is used.
 - `ANTHROPIC_MODEL` — optional Anthropic model override when Anthropic is primary.
