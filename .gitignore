@@ -10,5 +10,6 @@ __pycache__/
 !.env.example
 data/*.json
 !data/.gitkeep
+!data/state.json
 out/
 .DS_Store
