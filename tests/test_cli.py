@@ -36,7 +36,7 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
         "Example Journal", "Small business", "Business owners", "English", "America/New_York",
         "Professional and practical", "Guides", "Guides, News", "analysis", "900", "1600",
         "gemini", "gemini-3.5-flash-lite", "yes", "anthropic", "claude-haiku-4-5",
-        "cloudflare", "@cf/black-forest-labs/flux-2-dev", "blogger", "live", "LIVE",
+        "local", "cloudflare", "@cf/black-forest-labs/flux-2-dev", "blogger", "live", "LIVE",
     ])
     monkeypatch.setattr("sys.stdin.isatty", lambda: True)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
