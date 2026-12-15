@@ -35,7 +35,7 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
     answers = iter([
         "Example Journal", "Small business", "Business owners", "English", "America/New_York",
         "Professional and practical", "Guides", "Guides, News", "analysis", "900", "1600",
-        "gemini-2.5-flash", "cloudflare", "@cf/black-forest-labs/flux-2-dev", "live", "LIVE",
+        "gemini", "gemini-3.5-flash-lite", "yes", "anthropic", "claude-haiku-4-5",\n        "cloudflare", "@cf/black-forest-labs/flux-2-dev", "live", "LIVE",
     ])
     monkeypatch.setattr("sys.stdin.isatty", lambda: True)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
@@ -48,7 +48,7 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
     assert config["content"]["article_type"] == "analysis"
     assert config["content"]["min_words"] == 900
     assert config["content"]["max_words"] == 1600
-    assert config["llm"]["model"] == "gemini-2.5-flash"
+    assert config["llm"]["provider"] == "gemini"\n    assert config["llm"]["model"] == "gemini-3.5-flash-lite"\n    assert config["llm"]["fallback"]["enabled"] is True\n    assert config["llm"]["fallback"]["provider"] == "anthropic"\n    assert config["llm"]["fallback"]["model"] == "claude-haiku-4-5"
     assert config["images"]["mode"] == "cloudflare"
     assert config["images"]["model"] == "@cf/black-forest-labs/flux-2-dev"
     assert config["app"]["publish_mode"] == "live"
