@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from html.parser import HTMLParser
+from urllib.parse import urlparse
 
 
 ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "blockquote", "strong", "em", "a", "br"}
@@ -9,17 +10,21 @@ ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "blockquote", "strong", "em",
 
 class _TextExtractor(HTMLParser):
     def __init__(self):
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
-        self.tags: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         if tag not in ALLOWED_TAGS:
             raise ValueError(f"Unsupported HTML tag: <{tag}>")
+        attributes = dict(attrs)
         if tag == "a":
-            href = dict(attrs).get("href", "")
-            if not href.startswith("https://"):
-                raise ValueError("Links must use HTTPS URLs.")
+            if set(attributes) != {"href"}:
+                raise ValueError("Links may contain only an href attribute.")
+            parsed = urlparse(attributes["href"])
+            if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+                raise ValueError("Links must use valid HTTPS URLs.")
+        elif attrs:
+            raise ValueError(f"Attributes are not allowed on <{tag}>.")
 
     def handle_endtag(self, tag):
         if tag not in ALLOWED_TAGS:
