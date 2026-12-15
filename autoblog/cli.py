@@ -117,7 +117,7 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
     print("\nNext steps:")
     print(f"  1. Review settings: {target}")
     print(f"  2. Add GEMINI_API_KEY to {env_target} if you skipped it.")
-    print(f"  3. Run: autoblog validate")
+    print("  3. Run: autoblog validate")
     print('  4. Preview: autoblog run --topic "Your first article topic" --dry-run')
     return 0
 
