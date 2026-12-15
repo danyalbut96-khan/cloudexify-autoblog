@@ -53,11 +53,11 @@ def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20) -> li
             parsed_time = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
             if parsed_time:
                 stamp = datetime(*parsed_time[:6], tzinfo=UTC)
-                if stamp < cutoff or stamp > datetime.now(timezone.utc) + timedelta(hours=2):
+                if stamp < cutoff or stamp > datetime.now(UTC) + timedelta(hours=2):
                     continue
             summary = str(getattr(entry, "summary", "") or "")[:2000]
             found.append(Candidate(title, link, str(feed.get("name") or link_parts.hostname),
                                    summary, stamp, int(feed.get("weight", 1))))
-    found.sort(key=lambda item: (item.weight, item.published or datetime.min.replace(tzinfo=timezone.utc)),
+    found.sort(key=lambda item: (item.weight, item.published or datetime.min.replace(tzinfo=UTC)),
                reverse=True)
     return found
