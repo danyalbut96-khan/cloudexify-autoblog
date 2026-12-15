@@ -61,6 +61,6 @@ None of these optional services are required for the core pipeline.
 | Cloudflare Workers AI + R2 | Implemented |
 | Discord slash-command Worker | Implemented |
 | Anthropic provider and automatic failover | Implemented |
-| Wikimedia Commons source search | Planned |
+| Wikimedia Commons source search and attribution | Implemented |
 | WordPress and more platforms | Planned |
 | Shared external state store / multi-tenant dashboard | Planned |
