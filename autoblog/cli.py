@@ -38,6 +38,10 @@ def _parser() -> argparse.ArgumentParser:
     execute.add_argument("--dry-run", action="store_true", help="Generate a local preview without publishing.")
     execute.add_argument("--live", action="store_true", help="Override publish mode and publish publicly.")
     execute.add_argument("--no-notify", action="store_true", help="Disable Discord notifications for this run.")
+
+    dashboard = commands.add_parser("dashboard", help="Open the local multi-publication dashboard.")
+    dashboard.add_argument("--host", default="127.0.0.1")
+    dashboard.add_argument("--port", type=int, default=8787)
     return parser
 
 
@@ -247,7 +251,7 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()
     raw = list(sys.argv[1:] if argv is None else argv)
-    if raw and raw[0] not in {"init", "validate", "run", "-h", "--help", "--version"}:
+    if raw and raw[0] not in {"init", "validate", "run", "dashboard", "-h", "--help", "--version"}:
         raw.insert(0, "run")
     if not raw:
         raw = ["--help"]
@@ -256,6 +260,15 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "init":
         return _init_config(args.config, args.force, args.defaults)
+    if args.command == "dashboard":
+        try:
+            from autoblog.dashboard import serve_dashboard
+
+            serve_dashboard(args.host, args.port)
+            return 0
+        except (RuntimeError, OSError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
     if args.command == "validate":
         try:
             cfg = load_config(args.config)
