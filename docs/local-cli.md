@@ -4,6 +4,16 @@ The local CLI is a first-class execution mode. GitHub Actions is convenient for 
 
 ## Install
 
+### Windows 10/11
+
+Use the PowerShell installer described in [windows.md](windows.md).
+
+### Linux distributions
+
+Use the portable Bash installer described in [linux.md](linux.md).
+
+### Manual Python installation
+
 ```bash
 git clone https://github.com/danyalbut96-khan/cloudexify-autoblog.git
 cd cloudexify-autoblog
