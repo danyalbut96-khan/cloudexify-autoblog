@@ -84,10 +84,10 @@ jobs:
       - name: Test Linux installer
         run: bash scripts/install-linux.sh --skip-cloudflare --skip-setup
       - name: Install development test dependencies
-        run: .venv/bin/python -m pip install ".[dev]"
+        run: .venv/bin/python -m pip install ".[dev,dashboard]"
       - name: CLI smoke test
         run: |
-          .venv/bin/autoblog --version\n          .venv/bin/autoblog dashboard --help
+          .venv/bin/autoblog --version
           .venv/bin/autoblog dashboard --help
           .venv/bin/autoblog init --defaults
           .venv/bin/autoblog validate
