@@ -46,6 +46,35 @@ def _ask(label: str, default: str) -> str:
     return answer or default
 
 
+def _ask_choice(label: str, choices: list[str], default: str) -> str:
+    options = ", ".join(choices)
+    while True:
+        answer = input(f"{label} ({options}) [{default}]: ").strip().lower()
+        if not answer:
+            return default
+        if answer.isdigit() and 1 <= int(answer) <= len(choices):
+            return choices[int(answer) - 1]
+        if answer in choices:
+            return answer
+        print(f"Choose one of: {options}.")
+
+
+def _ask_int(label: str, default: int, minimum: int) -> int:
+    while True:
+        answer = input(f"{label} [{default}]: ").strip()
+        if not answer:
+            return default
+        try:
+            value = int(answer)
+        except ValueError:
+            print("Enter a whole number.")
+            continue
+        if value < minimum:
+            print(f"Value must be at least {minimum}.")
+            continue
+        return value
+
+
 def _save_gemini_key(env_target: Path) -> None:
     if not sys.stdin.isatty():
         print(f"Add your Gemini API key later in {env_target}.")
@@ -106,8 +135,26 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
         content["categories"] = [item.strip() for item in categories.split(",") if item.strip()]
         if content["default_category"] not in content["categories"]:
             content["categories"].insert(0, content["default_category"])
+        content["article_type"] = _ask_choice(
+            "Article type", ["evergreen", "news", "analysis", "how-to", "review"],
+            str(content.get("article_type", "evergreen")),
+        )
+        content["min_words"] = _ask_int("Minimum article words", int(content["min_words"]), 100)
+        content["max_words"] = _ask_int("Maximum article words", int(content["max_words"]), content["min_words"])
         llm["model"] = _ask("Gemini model", llm["model"])
-        print("\nPublishing mode remains 'draft' for safety. You can configure Blogger credentials later.")
+
+        images = config.setdefault("images", {})
+        images["mode"] = _ask_choice("Cover image mode", ["none", "cloudflare"], images.get("mode", "none"))
+        if images["mode"] == "cloudflare":
+            images["model"] = _ask("Cloudflare image model", images.get("model", "@cf/black-forest-labs/flux-2-dev"))
+
+        app["publish_mode"] = _ask_choice("Blogger publishing mode", ["draft", "live"], app.get("publish_mode", "draft"))
+        if app["publish_mode"] == "live":
+            print("WARNING: live mode can publish publicly.")
+            confirmation = input("Type LIVE to confirm public publishing: ").strip()
+            if confirmation != "LIVE":
+                app["publish_mode"] = "draft"
+                print("Confirmation not received; kept safe draft mode.")
         _save_gemini_key(env_target)
     else:
         print("Created starter configuration without interactive prompts.")
