@@ -15,7 +15,10 @@ class GeminiProvider:
         key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
         if not key:
             raise ProviderError("GEMINI_API_KEY is required for Gemini.")
-        self.client = genai.Client(api_key=key)
+        try:
+            self.client = genai.Client(api_key=key)
+        except Exception as exc:
+            raise ProviderError(f"Gemini client initialization failed: {type(exc).__name__}: {exc}") from exc
         self.model = model
 
     def generate_article(self, prompt: str, max_output_tokens: int = 8192,
