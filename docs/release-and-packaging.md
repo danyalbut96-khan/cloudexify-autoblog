@@ -4,7 +4,7 @@ AutoBlog is a standard Python distribution.
 
 - Distribution: `cloudexify-autoblog`
 - CLI command: `autoblog`
-- Optional extras: `cloudexify-autoblog[cloudflare]`, `cloudexify-autoblog[anthropic]`, or `cloudexify-autoblog[all]`
+- Optional extras: `cloudexify-autoblog[cloudflare]`, `cloudexify-autoblog[anthropic]`, `cloudexify-autoblog[dashboard]`, or `cloudexify-autoblog[all]`
 
 ## Install from source
 
