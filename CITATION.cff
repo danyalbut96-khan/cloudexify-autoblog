@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use Cloudexify AutoBlog in research or a project, please cite this software."
+title: "Cloudexify AutoBlog"
+type: software
+authors:
+  - name: "Cloudexify"
+repository-code: "https://github.com/danyalbut96-khan/cloudexify-autoblog"
+license: MIT

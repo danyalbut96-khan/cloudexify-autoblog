@@ -1,0 +1,36 @@
+name: Feature request
+description: Propose a reusable capability or integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - Local CLI
+        - GitHub Actions
+        - AI providers
+        - Research and sources
+        - Images and storage
+        - Publishing platforms
+        - Notifications and integrations
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

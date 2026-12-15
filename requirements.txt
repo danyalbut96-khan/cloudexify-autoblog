@@ -1,5 +1,6 @@
 feedparser>=6.0,<7
 google-genai>=1.0,<2
+python-dotenv>=1.0,<2
 PyYAML>=6.0,<7
 requests>=2.32,<3
 trafilatura>=2.0,<3
