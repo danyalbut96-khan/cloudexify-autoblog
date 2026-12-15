@@ -114,3 +114,9 @@ def test_anthropic_model_override_only_applies_to_anthropic_primary(tmp_path, mo
     loaded = load_config(config_path)
 
     assert loaded["llm"]["model"] == "claude-override"
+
+
+def test_wikimedia_image_mode_is_supported():
+    cfg = valid_config()
+    cfg["images"] = {"mode": "wikimedia", "insert_in_article": True}
+    validate_config(cfg)
