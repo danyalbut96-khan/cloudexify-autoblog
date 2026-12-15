@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloudexify-autoblog"
-version = "0.2.0a1"
+version = "0.3.0"
 description = "Cross-platform AI blog automation for local systems and GitHub Actions."
 readme = "README.md"
 requires-python = ">=3.11"
