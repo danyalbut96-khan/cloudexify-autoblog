@@ -1,6 +1,6 @@
 # Windows installation (PowerShell)
 
-The current local desktop target is Windows 10/11. Linux and macOS local installer support is intentionally deferred to a later release. GitHub Actions remains available independently.
+Windows 10/11 is one of three supported deployment paths. Linux distributions have a separate Bash installer; GitHub Actions is supported independently. See the Linux guide at linux.md.
 
 ## Requirements
 
