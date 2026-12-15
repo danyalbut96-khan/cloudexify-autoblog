@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from typing import Any
+from urllib.parse import urlparse
 
 import requests
 
@@ -23,8 +24,11 @@ class DiscordNotifier:
     def send(self, title: str, status: str, details: dict[str, Any] | None = None) -> None:
         if not self.enabled:
             return
+        parsed = urlparse(self.webhook_url)
+        if parsed.scheme != "https" or parsed.hostname not in {"discord.com", "discordapp.com"} or not parsed.path.startswith("/api/webhooks/"):
+            raise NotificationError("DISCORD_WEBHOOK_URL must be a Discord HTTPS webhook URL.")
         details = details or {}
-        lines = [f"**AutoBlog · {status.upper()}**", title[:250]]
+        lines = [f"**Cloudexify AutoBlog · {status.upper()}**", title[:250]]
         if details.get("url"):
             lines.append(str(details["url"])[:500])
         if details.get("preview"):
