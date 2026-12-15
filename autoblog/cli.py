@@ -167,7 +167,7 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
             )
 
         images = config.setdefault("images", {})
-        images["mode"] = _ask_choice("Cover image mode", ["none", "cloudflare"], images.get("mode", "none"))
+        images["mode"] = _ask_choice("Cover image mode", ["none", "cloudflare", "wikimedia"], images.get("mode", "none"))
         if images["mode"] == "cloudflare":
             images["model"] = _ask("Cloudflare image model", images.get("model", "@cf/black-forest-labs/flux-2-dev"))
 
