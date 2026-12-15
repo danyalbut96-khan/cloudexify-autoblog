@@ -362,6 +362,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Architecture](docs/architecture.md)
 - [Installation](docs/installation.md)
 - [Windows installation](docs/windows.md)
+- [Linux installation](docs/linux.md)
 - [Local CLI](docs/local-cli.md)
 - [Configuration](docs/configuration.md)
 - [API keys and secrets](docs/secrets.md)
