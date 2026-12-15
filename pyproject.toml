@@ -50,7 +50,7 @@ Changelog = "https://github.com/danyalbut96-khan/cloudexify-autoblog/blob/main/C
 include = ["autoblog*"]
 
 [tool.setuptools.package-data]
-autoblog = ["templates/*.yml"]
+autoblog = ["templates/*.yml", "templates/env.example"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
