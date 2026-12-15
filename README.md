@@ -77,7 +77,7 @@ flowchart TD
 | Gemini article generation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Anthropic provider and automatic failover | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Quality and safe HTML validation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Blogger draft/live publishing | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Blogger and WordPress draft/live publishing | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Discord webhook notifications | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare Workers AI cover images | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare R2 storage and public URL verification | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
@@ -206,7 +206,7 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 | Secret | Needed for |
 |---|---|
 | `GEMINI_API_KEY` | Gemini article generation |
-| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
+| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |\n| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
@@ -275,7 +275,7 @@ All publication-specific values belong in `config/settings.yml`. Keep secrets in
 | `content.min_words` / `max_words` | Article length bounds |
 | `research.feeds` | RSS/Atom source URLs |
 | `llm.provider`, `llm.model` | Primary AI provider and model identifier |
-| `llm.fallback` | Optional secondary provider and model for automatic failover |
+| `llm.fallback` | Optional secondary provider and model for automatic failover |\n| `publishing.platform` | `blogger` or `wordpress` |
 | `images.mode` | `none`, `cloudflare` or `wikimedia` |
 
 Full guide: [Configuration](docs/configuration.md).
@@ -321,7 +321,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Discord slash-command control Worker
 - [x] Anthropic provider and automatic failover
 - [x] Wikimedia Commons image search and attribution
-- [ ] WordPress and more publishing adapters
+- [x] WordPress publishing adapter
 - [ ] Durable external state backend and multi-blog dashboard
 - [ ] First public PyPI release
 
@@ -337,6 +337,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Discord notifications and slash-command Worker](docs/discord.md)
 - [Cloudflare](docs/cloudflare.md)
 - [Wikimedia Commons images](docs/wikimedia.md)
+- [WordPress publishing](docs/wordpress.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
 - [Troubleshooting](docs/troubleshooting.md)
