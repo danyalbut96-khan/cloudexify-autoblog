@@ -86,7 +86,7 @@ jobs:
         run: .venv/bin/python -m pip install ".[dev]"
       - name: CLI smoke test
         run: |
-          .venv/bin/autoblog --version
+          .venv/bin/autoblog --version\n          .venv/bin/autoblog dashboard --help
           .venv/bin/autoblog init --defaults
           .venv/bin/autoblog validate
           test -f .env
