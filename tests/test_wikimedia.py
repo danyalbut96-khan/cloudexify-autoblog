@@ -90,7 +90,8 @@ def test_wikimedia_image_is_inserted_with_visible_credit(tmp_path, monkeypatch):
 
     artifact = _add_cover_image(article, cfg, "test-article", dry_run=True)
 
-    from pathlib import Path\n    assert Path(artifact).as_posix() == "out/test-article-image-attribution.json"
+    from pathlib import Path
+    assert Path(artifact).as_posix() == "out/test-article-image-attribution.json"
     assert (tmp_path / artifact).exists()
     assert "upload.wikimedia.org/image.jpg" in article["body_html"]
     assert "Jane Doe" in article["body_html"]
