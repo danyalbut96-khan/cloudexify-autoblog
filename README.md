@@ -207,7 +207,8 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 |---|---|
 | `GEMINI_API_KEY` | Gemini article generation |
 | `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
-| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |\n| `SUPABASE_SERVICE_ROLE_KEY` | Durable Supabase state backend |
+| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |
+| `SUPABASE_SERVICE_ROLE_KEY` | Durable Supabase state backend |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
