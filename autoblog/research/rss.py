@@ -52,7 +52,7 @@ def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20) -> li
             stamp = None
             parsed_time = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
             if parsed_time:
-                stamp = datetime(*parsed_time[:6], tzinfo=timezone.utc)
+                stamp = datetime(*parsed_time[:6], tzinfo=UTC)
                 if stamp < cutoff or stamp > datetime.now(timezone.utc) + timedelta(hours=2):
                     continue
             summary = str(getattr(entry, "summary", "") or "")[:2000]
