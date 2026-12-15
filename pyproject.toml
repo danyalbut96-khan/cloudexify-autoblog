@@ -34,7 +34,7 @@ dependencies = [
 
 [project.optional-dependencies]
 cloudflare = ["boto3>=1.35,<2"]
-dev = ["build>=1.2,<2", "pytest>=8.0,<9", "ruff>=0.9,<1", "twine>=6,<8"]
+dev = ["build>=1.2,<2", "pytest>=8.0,<10", "ruff>=0.9,<1", "twine>=6,<7"]
 all = ["boto3>=1.35,<2"]
 
 [project.scripts]
