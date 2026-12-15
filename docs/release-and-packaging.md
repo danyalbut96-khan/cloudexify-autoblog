@@ -1,6 +1,10 @@
 # Packages and releases
 
-AutoBlog is a Python CLI application and can be distributed in several forms.
+AutoBlog is a standard Python distribution.
+
+- Distribution: `cloudexify-autoblog`
+- CLI command: `autoblog`
+- Optional extra: `cloudexify-autoblog[cloudflare]`
 
 ## Install from source
 
@@ -13,23 +17,21 @@ python -m pip install -e .
 autoblog init
 ```
 
-Install optional Cloudflare R2 support:
+Cloudflare R2 support:
 
 ```bash
 python -m pip install -e ".[cloudflare]"
 ```
 
-Install development tools:
+Development tools:
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
 
-## PyPI package
+## PyPI installation
 
-The project metadata defines the distribution name `cloudexify-autoblog` and CLI command `autoblog`.
-
-After the package has been published, users will be able to install it with:
+After the first public package release:
 
 ```bash
 python -m pip install cloudexify-autoblog
@@ -38,38 +40,33 @@ autoblog validate
 autoblog run --topic "A topic for my publication" --dry-run
 ```
 
-Cloudflare extra:
+**PyPI publishing is prepared, not yet activated.** Create/claim the project on PyPI, then configure a Trusted Publisher for this GitHub repository, workflow `.github/workflows/release.yml`, and environment `pypi`. Add repository variable `PYPI_PUBLISH_ENABLED=true`. The workflow uses OIDC; do not store a long-lived PyPI token.
 
-```bash
-python -m pip install "cloudexify-autoblog[cloudflare]"
-```
+## GitHub Releases
 
-**Publishing is not enabled yet.** Before the first PyPI release, create/claim the project on PyPI and configure a Trusted Publisher for this GitHub repository, workflow file `.github/workflows/release.yml`, and environment `pypi`. Then add repository variable `PYPI_PUBLISH_ENABLED=true`. The workflow uses OIDC trusted publishing; do not create or store a long-lived PyPI API token.
+When a version tag such as `v0.2.0` is pushed, the release workflow:
+1. Runs tests and lint.
+2. Builds wheel and source distributions.
+3. Validates package metadata.
+4. Creates a GitHub Release with release notes and package artifacts.
+5. Publishes to PyPI only when Trusted Publisher is configured and enabled.
 
-## Versioning and GitHub Releases
+Do not tag a release until the matching reviewed commit is merged into `main`.
 
-Use semantic versioning:
+## Release checklist
 
-- Patch: bug fixes, e.g. `0.2.1`.
-- Minor: backward-compatible features, e.g. `0.3.0`.
-- Major: breaking configuration or CLI changes, e.g. `1.0.0`.
+1. Update `version` in `pyproject.toml` and `autoblog/__init__.py`.
+2. Update `CHANGELOG.md`.
+3. Run `pytest -q`, `ruff check autoblog tests` and `python -m build`.
+4. Merge the release PR.
+5. Create and push a matching tag, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
 
-For each release:
-1. Update `version` in `pyproject.toml`, `autoblog/__init__.py` and `CHANGELOG.md`.
-2. Run tests and build checks.
-3. Merge the release PR to `main`.
-4. Create and push a matching tag, e.g. `v0.2.0`.
-5. The release workflow builds source/wheel distributions and creates a GitHub Release. If PyPI trusted publishing is configured and enabled, it also publishes the package.
+Use semantic versioning: patch for compatible fixes, minor for compatible features, major for breaking CLI/config changes.
 
-Do not publish a version until its release tag points to the reviewed commit on `main`.
+## Other distribution channels
 
-## Other distribution options
+GitHub Releases can host source archives and wheel files. Docker images and standalone binaries (e.g. PyInstaller) are possible future channels; Python package installation remains the supported primary route.
 
-- **GitHub Releases:** source archives and built wheel/source distributions.
-- **PyPI:** standard Python installation with pip.
-- **Docker image:** possible future distribution for container deployments.
-- **Standalone binaries:** possible later with PyInstaller, but Python package installation is the primary supported route.
+## Commercial use
 
-## Commercial use and MIT
-
-MIT permits commercial use, modification, redistribution, sublicensing and sale, subject to retaining the copyright and permission notice in copies or substantial portions. A company may build a paid hosted service or modified commercial product from this code. The MIT license does not grant rights to third-party APIs, trademarks, generated content or dependencies beyond their own terms.
+MIT permits commercial use, modification, redistribution, sublicensing and sale, subject to retaining the copyright and permission notice. A business may build a paid hosted service or modified commercial product using this code. MIT does not grant rights to third-party APIs, trademarks, images, data feeds, models or dependencies beyond their own terms.
