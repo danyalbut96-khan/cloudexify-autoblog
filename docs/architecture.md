@@ -60,7 +60,7 @@ None of these optional services are required for the core pipeline.
 | Discord webhook notifications | Implemented |
 | Cloudflare Workers AI + R2 | Implemented |
 | Discord slash-command Worker | Implemented |
-| Anthropic fallback | Planned |
+| Anthropic provider and automatic failover | Implemented |
 | Wikimedia Commons source search | Planned |
 | WordPress and more platforms | Planned |
 | Shared external state store / multi-tenant dashboard | Planned |
