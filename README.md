@@ -41,7 +41,7 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 - **Preview before publishing:** dry-run HTML output and generated image artifacts.
 - **Blogger publishing:** OAuth-based draft or live publishing with duplicate lookup and permalink verification.
 - **Optional Discord alerts:** receive successful-run and failure notifications.
-- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.\n- **Optional Wikimedia Commons images:** source public-domain/CC0/CC BY/CC BY-SA images with visible creator and license attribution.\n- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
+- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.\n- **Optional Wikimedia Commons images:** source public-domain/CC0/CC BY/CC BY-SA images with visible creator and license attribution.\n- **Optional Wikimedia Commons images:** source openly licensed images with creator and license attribution.\n- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
 - **Extensible Python package:** install, import, customize, fork and build your own product.
 
 ## Architecture
@@ -222,6 +222,14 @@ AutoBlog sends a concise success/failure message with the article title, preview
 
 Guide: [Discord Setup](docs/discord.md).
 
+### Wikimedia Commons image sourcing
+
+Set `images.mode: wikimedia` to search for openly licensed images. AutoBlog accepts public-domain, CC0, CC BY and CC BY-SA raster images, rejects non-commercial/no-derivatives licenses, and adds visible creator and license attribution to the article. A JSON attribution record is saved under `out/`.
+
+No API key or optional dependency is required. Review the original Commons file page before publishing, especially for commercial use and ShareAlike terms.
+
+Guide: [Wikimedia Commons image sourcing](docs/wikimedia.md).
+
 ### Cloudflare Workers AI + R2
 
 Cloudflare is optional. The core workflow does not need it.
@@ -276,7 +284,7 @@ AutoBlog is structured as a standard Python distribution:
 
 - Distribution: `cloudexify-autoblog`
 - CLI executable: `autoblog`
-- Optional extra: `cloudexify-autoblog[cloudflare]`
+- Optional extras: `cloudexify-autoblog[cloudflare]`, `cloudexify-autoblog[anthropic]`, `cloudexify-autoblog[all]`
 - Source and wheel archives: GitHub Release assets
 - PyPI publishing: prepared with GitHub Actions OIDC Trusted Publishing
 
