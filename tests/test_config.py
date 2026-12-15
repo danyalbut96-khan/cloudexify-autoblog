@@ -1,6 +1,6 @@
 import pytest
 
-from autoblog.config import ConfigError, validate_config
+from autoblog.config import ConfigError, load_config, validate_config
 
 
 def valid_config():
@@ -31,3 +31,13 @@ def test_category_must_be_configured():
     cfg["content"]["default_category"] = "Missing"
     with pytest.raises(ConfigError):
         validate_config(cfg)
+
+
+def test_gemini_model_environment_override(tmp_path, monkeypatch):
+    import yaml
+
+    config_path = tmp_path / "settings.yml"
+    config_path.write_text(yaml.safe_dump(valid_config()), encoding="utf-8")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    loaded = load_config(config_path)
+    assert loaded["llm"]["model"] == "gemini-3.5-flash-lite"

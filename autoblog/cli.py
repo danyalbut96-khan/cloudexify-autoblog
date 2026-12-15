@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import os
 import shutil
 import sys
 from importlib.resources import files
 from pathlib import Path
+from typing import Any
 
+import yaml
 from dotenv import load_dotenv
 
 from autoblog import __version__
@@ -21,9 +24,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command")
 
-    init = commands.add_parser("init", help="Create starter configuration and local environment files.")
+    init = commands.add_parser("init", help="Set up a publication with a guided wizard.")
     init.add_argument("--config", default="config/settings.yml")
     init.add_argument("--force", action="store_true", help="Replace an existing configuration file.")
+    init.add_argument("--defaults", action="store_true", help="Create starter files without interactive prompts.")
 
     validate = commands.add_parser("validate", help="Validate the publication configuration.")
     validate.add_argument("--config", default="config/settings.yml")
@@ -37,13 +41,43 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _init_config(path: str, force: bool) -> int:
+def _ask(label: str, default: str) -> str:
+    answer = input(f"{label} [{default}]: ").strip()
+    return answer or default
+
+
+def _save_gemini_key(env_target: Path) -> None:
+    if not sys.stdin.isatty():
+        print(f"Add your Gemini API key later in {env_target}.")
+        return
+    try:
+        key = getpass.getpass("Gemini API key (leave blank to add it later): ").strip()
+    except (EOFError, KeyboardInterrupt):
+        print("\nSkipping API key; you can add it later.")
+        return
+    if not key:
+        print("Skipped API key.")
+        return
+    current = env_target.read_text(encoding="utf-8") if env_target.exists() else ""
+    lines = [line for line in current.splitlines() if not line.startswith("GEMINI_API_KEY=")]
+    lines.append(f"GEMINI_API_KEY={key}")
+    env_target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    try:
+        env_target.chmod(0o600)
+    except OSError:
+        pass
+    print("Saved Gemini API key in the private .env file.")
+
+
+def _init_config(path: str, force: bool, defaults: bool = False) -> int:
     target = Path(path)
     if target.exists() and not force:
         print(f"Config already exists: {target} (use --force to replace it)")
         return 2
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(files("autoblog").joinpath("templates/settings.example.yml"), target)
+    template = files("autoblog").joinpath("templates/settings.example.yml").read_text(encoding="utf-8")
+    config: dict[str, Any] = yaml.safe_load(template)
+
     env_target = Path(".env")
     if not env_target.exists():
         shutil.copyfile(files("autoblog").joinpath("templates/env.example"), env_target)
@@ -51,11 +85,40 @@ def _init_config(path: str, force: bool) -> int:
             env_target.chmod(0o600)
         except OSError:
             pass
-        print("Created .env with empty placeholders (permissions set to owner-only where supported).")
+        print("Created private .env file.")
     else:
         print("Kept existing .env file unchanged.")
+
+    if not defaults and sys.stdin.isatty():
+        print("\nCloudexify AutoBlog setup")
+        print("Press Enter to keep any value shown in brackets. Publishing starts in safe draft mode.\n")
+        app = config["app"]
+        content = config["content"]
+        llm = config["llm"]
+        app["name"] = _ask("Publication name", app["name"])
+        app["niche"] = _ask("Main topic / niche", app["niche"])
+        app["audience"] = _ask("Who are your readers?", app["audience"])
+        app["language"] = _ask("Article language", app["language"])
+        app["timezone"] = _ask("Timezone", app["timezone"])
+        content["tone"] = _ask("Writing tone", content["tone"])
+        content["default_category"] = _ask("Default article category", content["default_category"])
+        categories = _ask("Allowed categories (comma-separated)", ", ".join(content["categories"]))
+        content["categories"] = [item.strip() for item in categories.split(",") if item.strip()]
+        if content["default_category"] not in content["categories"]:
+            content["categories"].insert(0, content["default_category"])
+        llm["model"] = _ask("Gemini model", llm["model"])
+        print("\nPublishing mode remains 'draft' for safety. You can configure Blogger credentials later.")
+        _save_gemini_key(env_target)
+    else:
+        print("Created starter configuration without interactive prompts.")
+
+    target.write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8")
     print(f"Created {target}")
-    print("Next: edit config/.env, then run: autoblog validate")
+    print("\nNext steps:")
+    print(f"  1. Review settings: {target}")
+    print(f"  2. Add GEMINI_API_KEY to {env_target} if you skipped it.")
+    print("  3. Run: autoblog validate")
+    print('  4. Preview: autoblog run --topic "Your first article topic" --dry-run')
     return 0
 
 
@@ -70,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(raw)
 
     if args.command == "init":
-        return _init_config(args.config, args.force)
+        return _init_config(args.config, args.force, args.defaults)
     if args.command == "validate":
         try:
             cfg = load_config(args.config)

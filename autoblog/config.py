@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,11 @@ def load_config(path: str | Path = "config/settings.yml") -> dict[str, Any]:
         raise ConfigError(f"Invalid YAML in {config_path}: {exc}") from exc
     if not isinstance(data, dict):
         raise ConfigError("The configuration root must be a YAML mapping.")
+    model_override = os.getenv("GEMINI_MODEL", "").strip()
+    if model_override:
+        llm = data.setdefault("llm", {})
+        if isinstance(llm, dict):
+            llm["model"] = model_override
     validate_config(data)
     return data
 

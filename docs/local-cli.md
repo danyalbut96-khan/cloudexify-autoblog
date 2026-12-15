@@ -10,24 +10,64 @@ cd cloudexify-autoblog
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e .
+python -m pip install .
 ```
 
-For Windows PowerShell:
+For Windows PowerShell, activate the environment with:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-## Initialize
+## First-time setup wizard
+
+Run:
 
 ```bash
 autoblog init
 ```
 
-This creates `config/settings.yml` and a local `.env` template. It will not overwrite an existing configuration or environment file. The CLI sets restrictive file permissions on `.env` where the operating system supports them.
+The wizard asks for your publication name, niche, target readers, language, timezone, writing tone, categories and Gemini model. Press Enter to keep the suggested value. It keeps publishing in safe Blogger draft mode and can securely prompt for the Gemini API key without echoing it to the terminal.
 
-Edit the YAML for your niche, language, categories, feeds and publishing mode. Add the Gemini API key to `.env`.
+It creates:
+
+- `config/settings.yml` — your publication settings.
+- `.env` — private API keys and integration credentials (owner-only permissions where supported).
+
+Existing files are not overwritten. Use `autoblog init --force` only when you intentionally want to replace the publication configuration. Existing `.env` is always preserved.
+
+For scripts and non-interactive servers, use:
+
+```bash
+autoblog init --defaults
+```
+
+This creates starter files without prompts. Add your key to `.env` manually.
+
+## What can I edit?
+
+| File / setting | What it controls | Who should edit it |
+|---|---|---|
+| `app.name`, `app.niche`, `app.audience` | Publication identity and target readers | Publication owner |
+| `app.language`, `app.timezone` | Writing language and schedule context | Publication owner |
+| `app.publish_mode` | `draft` or `live` publishing | Admin only; keep `draft` until tested |
+| `content.categories`, `default_category` | Allowed labels and default category | Editor |
+| `content.min_words`, `max_words` | Article length | Editor |
+| `content.tone`, `system_instructions` | Writing style and editorial rules | Editor |
+| `research.feeds` | RSS/Atom sources used for topic research | Research/editorial admin |
+| `llm.model` | Gemini model identifier | Technical admin |
+| `.env` values | API keys, OAuth tokens, webhooks and storage credentials | System admin only |
+
+Never share or commit `.env`. The Gemini API key is required for generation; Blogger credentials are only required when publishing.
+
+## Validate and preview
+
+```bash
+autoblog validate
+autoblog run --topic "A topic relevant to my publication" --dry-run
+```
+
+The preview is saved under `out/`. Dry-run still calls the configured AI provider and may incur API usage; it only prevents publication.
 
 ## Commands
 
@@ -35,6 +75,7 @@ Edit the YAML for your niche, language, categories, feeds and publishing mode. A
 autoblog --help
 autoblog --version
 autoblog init
+autoblog init --defaults
 autoblog validate
 autoblog run --topic "A topic relevant to my publication" --dry-run
 autoblog run --topic "A topic relevant to my publication"
