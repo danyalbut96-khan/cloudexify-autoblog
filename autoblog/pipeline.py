@@ -42,7 +42,7 @@ def _add_cover_image(article: dict, cfg: dict, slug: str, dry_run: bool) -> str 
         "Use a clear central subject, polished natural lighting, landscape 16:9 composition. "
         "No text, letters, logos, watermarks, UI, charts with invented values, or misleading claims."
     ))
-    data = CloudflareImageProvider.from_env(image_cfg.get("model")).generate(prompt)
+    data = CloudflareImageProvider.from_env(os.getenv("CF_IMAGE_MODEL") or image_cfg.get("model")).generate(prompt)
     mime, ext = image_extension(data)
     image_path = Path("out", f"{slug}-cover.{ext}")
     image_path.parent.mkdir(parents=True, exist_ok=True)
