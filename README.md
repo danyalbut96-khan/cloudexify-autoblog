@@ -68,6 +68,8 @@ flowchart TD
 |---|---|
 | Generic publication configuration | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Local Python CLI and package entry point | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Windows 10/11 local installer | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Linux local installer | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | GitHub Actions scheduled/manual execution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | RSS/Atom research and manual topics | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Gemini article generation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
@@ -79,7 +81,7 @@ flowchart TD
 | Cloudflare R2 storage and public URL verification | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
 | Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Anthropic provider and automatic failover | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
+
 | Wikimedia Commons sourcing | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 | WordPress and additional publishing adapters | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 | Dashboard and multi-blog management | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
@@ -306,7 +308,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Discord webhook notifications
 - [x] Cloudflare Workers AI + R2 cover-image path
 - [x] Discord slash-command control Worker
-- [ ] Anthropic provider and provider fallback
+- [x] Anthropic provider and automatic failover
 - [ ] Wikimedia Commons image search and attribution
 - [ ] WordPress and more publishing adapters
 - [ ] Durable external state backend and multi-blog dashboard
