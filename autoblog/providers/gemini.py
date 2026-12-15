@@ -7,9 +7,7 @@ from typing import Any
 from google import genai
 from google.genai import types
 
-
-class ProviderError(RuntimeError):
-    pass
+from autoblog.providers.base import ProviderError
 
 
 class GeminiProvider:
