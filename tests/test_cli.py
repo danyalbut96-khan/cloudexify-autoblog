@@ -40,7 +40,7 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
     ])
     monkeypatch.setattr("sys.stdin.isatty", lambda: True)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
-    monkeypatch.setattr("autoblog.cli._save_gemini_key", lambda path: None)
+    monkeypatch.setattr("autoblog.cli._save_provider_key", lambda path, provider: None)
     assert main(["init"]) == 0
     config = yaml.safe_load((tmp_path / "config/settings.yml").read_text(encoding="utf-8"))
     assert config["app"]["name"] == "Example Journal"
