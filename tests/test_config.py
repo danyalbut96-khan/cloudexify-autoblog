@@ -77,3 +77,24 @@ def test_temperature_must_be_in_supported_range():
     cfg["llm"]["temperature"] = 3
     with pytest.raises(ConfigError, match="temperature"):
         validate_config(cfg)
+
+
+
+def test_anthropic_primary_provider_is_supported():
+    cfg = valid_config()
+    cfg["llm"]["provider"] = "anthropic"
+    validate_config(cfg)
+
+
+def test_fallback_must_use_a_different_supported_provider():
+    cfg = valid_config()
+    cfg["llm"]["fallback"] = {"enabled": True, "provider": "gemini", "model": "gemini-backup"}
+    with pytest.raises(ConfigError, match="different supported provider"):
+        validate_config(cfg)
+
+
+def test_enabled_fallback_requires_a_model():
+    cfg = valid_config()
+    cfg["llm"]["fallback"] = {"enabled": True, "provider": "anthropic", "model": ""}
+    with pytest.raises(ConfigError, match="fallback.model"):
+        validate_config(cfg)
