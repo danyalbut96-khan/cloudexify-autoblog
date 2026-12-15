@@ -120,3 +120,22 @@ def test_wikimedia_image_mode_is_supported():
     cfg = valid_config()
     cfg["images"] = {"mode": "wikimedia", "insert_in_article": True}
     validate_config(cfg)
+
+
+def test_wordpress_platform_requires_category_ids_for_every_allowed_category():
+    cfg = valid_config()
+    cfg["publishing"] = {
+        "platform": "wordpress",
+        "wordpress": {"category_ids": {"Guides": 3}},
+    }
+    with pytest.raises(ConfigError, match="Missing WordPress category IDs"):
+        validate_config(cfg)
+
+
+def test_wordpress_platform_accepts_complete_category_mapping():
+    cfg = valid_config()
+    cfg["publishing"] = {
+        "platform": "wordpress",
+        "wordpress": {"category_ids": {"Guides": 3, "News": 5}},
+    }
+    validate_config(cfg)
