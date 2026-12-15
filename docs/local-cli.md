@@ -126,3 +126,13 @@ Validate or run a specific profile by passing the same path:
     autoblog run --config config/profiles/finance.yml --topic "A finance topic" --dry-run
 
 Set a unique state.path for each local profile, or use the Supabase backend with a unique state.supabase.blog_key. Keep config/profiles/ out of version control; it is ignored by Git.
+
+
+## Local dashboard
+
+Install the optional dashboard extra and run:
+
+    python -m pip install '.[dashboard]'
+    autoblog dashboard
+
+The dashboard is local-only and uses a one-time terminal token. See [dashboard.md](dashboard.md) for profile, history and publishing controls.
