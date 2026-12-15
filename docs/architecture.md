@@ -29,7 +29,7 @@ flowchart TD
 | `autoblog.content` | Prompt construction and article generation |
 | `autoblog.quality` | Content and HTML validation |
 | `autoblog.images` | Optional Cloudflare Workers AI and R2 support |
-| `autoblog.publishing` | Publishing adapters (Blogger currently supported) |
+| `autoblog.publishing` | Publishing adapters (Blogger and WordPress supported) |
 | `autoblog.notify` | Optional Discord webhook notifications |
 | `autoblog.state` | Local duplicate history and publish state |
 
@@ -62,5 +62,5 @@ None of these optional services are required for the core pipeline.
 | Discord slash-command Worker | Implemented |
 | Anthropic provider and automatic failover | Implemented |
 | Wikimedia Commons source search and attribution | Implemented |
-| WordPress and more platforms | Planned |
+| WordPress publishing adapter | Implemented |
 | Shared external state store / multi-tenant dashboard | Planned |
