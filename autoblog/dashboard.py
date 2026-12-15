@@ -184,9 +184,9 @@ def serve_dashboard(host: str = "127.0.0.1", port: int = 8787) -> None:
     except ImportError as exc:
         raise RuntimeError("Install the dashboard extra: pip install 'cloudexify-autoblog[dashboard]'.") from exc
     local_hosts = {"127.0.0.1", "localhost", "::1"}
+    if host not in local_hosts:
+        raise RuntimeError("The dashboard is local-only. Use an SSH tunnel for remote access; do not expose it publicly.")
     configured_token = os.getenv("AUTOBLOG_DASHBOARD_TOKEN", "").strip()
-    if host not in local_hosts and not configured_token:
-        raise RuntimeError("Set AUTOBLOG_DASHBOARD_TOKEN before binding the dashboard to a non-local interface.")
     app = create_app(configured_token or None)
     print(f"AutoBlog dashboard: http://{host}:{port}")
     if not configured_token:
@@ -217,7 +217,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1p
 <body>
 <header><h1>Cloudexify AutoBlog</h1><span class="pill">Local multi-publication control</span></header>
 <main>
-<section id="login" class="panel"><h2>Dashboard login</h2><p>Enter the one-time token printed by the dashboard process.</p>
+<section id="login" class="panel"><h2>Dashboard login</h2><p>Enter the token printed by the dashboard process or set in AUTOBLOG_DASHBOARD_TOKEN.</p>
 <input id="token" type="password" autocomplete="current-password" placeholder="Dashboard token"><div class="row" style="margin-top:12px"><button id="loginBtn">Unlock dashboard</button></div><div id="loginStatus" class="status hidden"></div></section>
 <section id="app" class="hidden">
 <div class="panel"><div class="row" style="justify-content:space-between"><h2>Publication profiles</h2><button class="secondary" id="refreshBtn">Refresh</button></div>
@@ -229,15 +229,15 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1p
 <div class="panel"><h2>Recent publication history</h2><div id="history" class="muted">Select a profile to load history.</div></div>
 </section></main>
 <script>
-const el=id=>document.getElementById(id);let selected=null;
+const el=id=>document.getElementById(id);let selected=null;let selectedProfile=null;
 async function api(path,options={}){const r=await fetch(path,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(options.headers||{})},...options});const d=await r.json().catch(()=>({detail:r.statusText}));if(!r.ok)throw new Error(d.detail||"Request failed");return d}
 function status(id,message){el(id).textContent=message;el(id).classList.remove("hidden")}
 async function loadProfiles(){const d=await api("/api/profiles");const select=el("profile");select.replaceChildren();for(const p of d.profiles){const o=new Option(p.valid?p.name+" ("+p.id+")":p.id+" — invalid",p.id);o.disabled=!p.valid;select.add(o)}if(select.options.length){selected=select.value;await selectProfile()}else{el("profileInfo").textContent="No profile found. Run autoblog init to create config/settings.yml."}}
-async function selectProfile(){selected=el("profile").value;const d=await api("/api/profiles");const p=d.profiles.find(x=>x.id===selected);el("profileInfo").textContent=p?p.niche+" · "+p.audience+" · "+p.platform+" · "+p.publish_mode+" · state: "+p.state_backend:"";await loadHistory()}
+async function selectProfile(){selected=el("profile").value;const d=await api("/api/profiles");const p=d.profiles.find(x=>x.id===selected);selectedProfile=p||null;el("profileInfo").textContent=p?p.niche+" · "+p.audience+" · "+p.platform+" · "+p.publish_mode+" · state: "+p.state_backend:"";await loadHistory()}
 async function loadHistory(){const d=await api("/api/profiles/"+encodeURIComponent(selected)+"/history");const host=el("history");host.replaceChildren();if(!d.entries.length){host.textContent="No recorded publications yet.";return}const table=document.createElement("table");table.innerHTML="<thead><tr><th>Title</th><th>Status</th><th>Updated</th><th>URL</th></tr></thead>";const body=document.createElement("tbody");for(const x of d.entries){const tr=document.createElement("tr");for(const value of [x.title||"",x.status||"",x.updated_at||"",x.url||""]){const td=document.createElement("td");td.textContent=value;tr.append(td)}body.append(tr)}table.append(body);host.append(table)}
 el("loginBtn").onclick=async()=>{try{await api("/api/login",{method:"POST",body:JSON.stringify({token:el("token").value})});el("login").classList.add("hidden");el("app").classList.remove("hidden");await loadProfiles()}catch(e){status("loginStatus",e.message)}};
 el("refreshBtn").onclick=()=>loadProfiles().catch(e=>status("runStatus",e.message));
 el("profile").onchange=()=>selectProfile().catch(e=>status("runStatus",e.message));
-el("runBtn").onclick=async()=>{try{if(!selected)throw new Error("Select a valid publication profile.");const d=await api("/api/profiles/"+encodeURIComponent(selected)+"/run",{method:"POST",body:JSON.stringify({topic:el("topic").value,dry_run:el("dryRun").checked})});status("runStatus","Job "+d.job_id+" queued.");let done=false;while(!done){await new Promise(r=>setTimeout(r,1500));const job=await api("/api/jobs/"+d.job_id);status("runStatus",JSON.stringify(job,null,2));done=["completed","failed"].includes(job.status)}await loadHistory()}catch(e){status("runStatus",e.message)}};
+el("runBtn").onclick=async()=>{try{if(!selected)throw new Error("Select a valid publication profile.");let confirmLive="";if(!el("dryRun").checked&&selectedProfile&&selectedProfile.publish_mode==="live"){confirmLive=window.prompt("Type PUBLISH LIVE to confirm public publishing:")||"";if(confirmLive!=="PUBLISH LIVE")return}const d=await api("/api/profiles/"+encodeURIComponent(selected)+"/run",{method:"POST",body:JSON.stringify({topic:el("topic").value,dry_run:el("dryRun").checked,confirm_live:confirmLive})});status("runStatus","Job "+d.job_id+" queued.");let done=false;while(!done){await new Promise(r=>setTimeout(r,1500));const job=await api("/api/jobs/"+d.job_id);status("runStatus",JSON.stringify(job,null,2));done=["completed","failed"].includes(job.status)}await loadHistory()}catch(e){status("runStatus",e.message)}};
 el("logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST"});el("app").classList.add("hidden");el("login").classList.remove("hidden");el("token").value=""};
 </script></body></html>"""
