@@ -14,7 +14,7 @@
   <img alt="Version" src="https://img.shields.io/badge/Version-0.2.0--alpha-orange">
 </p>
 
-**An extensible, self-hosted blog automation toolkit. Run it from GitHub Actions or your own terminal.**
+**An extensible, self-hosted blog automation toolkit. Run it locally on Windows or Linux, or automate it with GitHub Actions.**
 
 [Quick Start](#-quick-start) · [Local CLI](#-run-locally) · [GitHub Actions](#-run-with-github-actions) · [Integrations](#-optional-integrations) · [Docs](docs/) · [Contributing](CONTRIBUTING.md)
 
@@ -33,45 +33,46 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 ## Why AutoBlog?
 
 - **Niche-independent:** technology, education, travel, food, business, finance or your own subject.
-- **Three deployment paths:** local Windows 10/11, local Linux distributions, or GitHub Actions with optional Cloudflare services.
+- **Two primary execution modes:** local desktop/server CLI and GitHub Actions; local execution supports Windows 10/11 and Linux distributions.
 - **Configuration-first:** publication name, niche, audience, language, tone, categories, feeds and publishing mode are not hard-coded.
-- **AI-assisted writing:** Gemini and optional Anthropic providers, structured article output and automatic failover.
+- **AI-assisted writing:** Gemini and optional Anthropic providers with structured output and automatic failover.
 - **Research input:** RSS/Atom feed collection or a manually supplied topic.
 - **Editorial guardrails:** title and description limits, word counts, heading requirements, allowed categories, duplicate-title checks and HTML allow-list validation.
 - **Preview before publishing:** dry-run HTML output and generated image artifacts.
-- **Blogger publishing:** OAuth-based draft or live publishing with duplicate lookup and permalink verification.
+- **Publishing adapters:** Blogger and WordPress draft/live publishing with duplicate lookup.
 - **Optional Discord alerts:** receive successful-run and failure notifications.
-- **Optional Anthropic failover:** use a second AI provider when the primary provider fails.
-- **Optional Wikimedia Commons images:** source openly licensed images with creator and license attribution.
-- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
+- **Image sources:** Wikimedia Commons openly licensed images with visible attribution, or generated Cloudflare Workers AI images stored in R2.
+- **Durable state:** local JSON or Supabase history shared across GitHub Actions runs and publication profiles.
+- **Local multi-publication dashboard:** inspect profiles, launch previews/drafts and review recent history.
 - **Extensible Python package:** install, import, customize, fork and build your own product.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  A[GitHub Actions or Local CLI] --> B[Load YAML and environment]
+  A[GitHub Actions, Local CLI or Dashboard] --> B[Load profile YAML and environment]
   B --> C[RSS feeds or manual topic]
-  C --> D[Gemini provider]
+  C --> D[Gemini / Anthropic with fallback]
   D --> E[Content quality and HTML checks]
   E --> F{Image mode}
-  F -->|none| G[Preview / Blogger]
+  F -->|none or Wikimedia| G[Preview / Blogger / WordPress]
   F -->|Cloudflare AI| H[Generate cover image]
   H --> I{Execution mode}
   I -->|Dry run| J[Save image in out/]
   I -->|Publishing| K[Upload and verify Cloudflare R2]
   K --> G
   G --> L[Discord notification]
+  B --> M[Local JSON or Supabase state]
 ```
 
 ## Feature matrix
 
-| Capability | 0.2.0a1 (development) |
+| Capability | 0.2.0a1 development line |
 |---|---|
 | Generic publication configuration | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Local Python CLI and package entry point | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Windows 10/11 local installer | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Linux local installer | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Windows 10/11 installer | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Linux installer | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | GitHub Actions scheduled/manual execution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | RSS/Atom research and manual topics | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Gemini article generation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
@@ -81,13 +82,15 @@ flowchart TD
 | Discord webhook notifications | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare Workers AI cover images | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Cloudflare R2 storage and public URL verification | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Wikimedia Commons openly licensed image sourcing with attribution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Wikimedia Commons sourcing and attribution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Supabase durable state | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Local multi-publication dashboard | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
 | Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Supabase durable state backend | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Local multi-publication dashboard | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 
-| Dashboard and multi-blog management | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
+
+
+
 
 The status table distinguishes shipped functionality from future work. Optional integrations are not required to run the core engine. The slash-command Worker is a separate Cloudflare deployment.
 
@@ -119,16 +122,36 @@ python -m pip install -e .
 autoblog init
 ```
 
+### Linux installation (Ubuntu and other distributions)
+
+From the cloned repository, run:
+
+```bash
+bash scripts/install-linux.sh
+```
+
+The installer checks Python 3.11+, creates `.venv`, installs AutoBlog and its optional integrations, then runs the setup wizard and validation. To skip Cloudflare packages:
+
+```bash
+bash scripts/install-linux.sh --skip-cloudflare
+```
+
+To install without running the wizard:
+
+```bash
+bash scripts/install-linux.sh --skip-setup
+```
+
 ### Windows installation (PowerShell)
 
-From the cloned repository, run the Windows installer:
+From the cloned repository, run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\scripts\install-windows.ps1
 ```
 
-The installer creates `.venv`, installs AutoBlog and its optional Cloudflare dependencies, then runs `autoblog init` and `autoblog validate`. To skip the optional Cloudflare dependencies, use:
+The installer checks Python 3.11+, creates `.venv`, installs AutoBlog and its optional integrations, then runs the setup wizard and validation. To skip Cloudflare packages:
 
 ```powershell
 .\scripts\install-windows.ps1 -SkipOptionalCloudflare
@@ -140,23 +163,16 @@ To activate an existing virtual environment manually:
 .venv\Scripts\Activate.ps1
 ```
 
-### Linux installation
-
-Ubuntu, Debian, Fedora, Arch and other distributions with Python 3.11+ can use the portable Linux installer:
-
-    bash scripts/install-linux.sh
-
-Skip optional Cloudflare packages with --skip-cloudflare. See the [Linux installation guide](docs/linux.md) for distribution prerequisites and manual installation.
-
 ### Configure credentials
 
 Open the generated `.env` file and set:
 
 ```dotenv
 GEMINI_API_KEY=your_gemini_api_key
+ANTHROPIC_API_KEY=your_anthropic_api_key
 ```
 
-Edit `config/settings.yml` and configure your publication name, niche, audience, language, categories and RSS sources.
+Edit `config/settings.yml` and configure your publication name, niche, audience, language, categories, RSS sources, AI provider, publishing platform and state backend. Set both AI keys when automatic fallback is enabled.
 
 ### Validate and run a preview
 
@@ -191,7 +207,7 @@ See [Local CLI Guide](docs/local-cli.md).
 GitHub Actions is useful when you want scheduled automation without maintaining a server.
 
 1. Fork this repository.
-2. Customize the tracked `config/settings.example.yml` in your fork (publication name, niche, categories, feeds, providers and state backend). The workflow copies it to the ignored runtime `config/settings.yml` automatically.
+2. Customize the tracked `config/settings.example.yml` in your fork. The workflow copies it to the ignored runtime `config/settings.yml` automatically.
 4. Add the required values under **Settings → Secrets and variables → Actions**.
 5. Open **Actions → AutoBlog → Run workflow**.
 6. Keep the default `dry_run` enabled for the first run.
@@ -207,13 +223,13 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 | `GEMINI_API_KEY` | Gemini article generation |
 | `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
 | `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |
-| `SUPABASE_SERVICE_ROLE_KEY` | Durable Supabase state backend |
+| `SUPABASE_SERVICE_ROLE_KEY` | Durable Supabase state |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
 | `BLOGGER_REFRESH_TOKEN` | Blogger publishing |
 
-Only the selected provider's API key is required for a dry-run; configure both keys when automatic fallback is enabled. Blogger OAuth credentials or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables and `WORDPRESS_APP_PASSWORD` as a Secret. For Supabase, set `SUPABASE_URL` as a Variable and `SUPABASE_SERVICE_ROLE_KEY` as a Secret.
+Only the selected AI provider key is required for a dry-run; configure both provider keys when automatic fallback is enabled. Blogger OAuth or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables; set `WORDPRESS_APP_PASSWORD` as a Secret. For Supabase, set `SUPABASE_URL` as a Variable and `SUPABASE_SERVICE_ROLE_KEY` as a Secret.
 
 ## 🔌 Optional integrations
 
@@ -225,25 +241,25 @@ AutoBlog sends a concise success/failure message with the article title, preview
 
 Guide: [Discord Setup](docs/discord.md).
 
-### Supabase durable state
+### Anthropic provider and automatic failover
 
-The default local JSON history is suitable for one machine. For durable duplicate-title history across GitHub Actions runs or multiple publication profiles, set `state.backend: supabase` and configure a unique `state.supabase.blog_key`. The service-role key stays in .env or GitHub Actions Secrets and is never exposed to a browser.
-
-Guide: [Supabase durable state](docs/supabase-state.md).
-
-### WordPress publishing
-
-Set `publishing.platform: wordpress`, map every configured category to its WordPress category ID, and add WORDPRESS_SITE_URL, WORDPRESS_USERNAME and WORDPRESS_APP_PASSWORD to .env or GitHub Actions settings. The adapter creates drafts by default, checks existing post slugs before creating, and supports live publishing when explicitly configured.
-
-Guide: [WordPress publishing](docs/wordpress.md).
+Set `llm.provider` to `gemini` or `anthropic`. To enable automatic fallback, set `llm.fallback.enabled: true`, choose the other provider and configure its model. The setup wizard can collect both API keys into `.env`. Install the optional SDK with `python -m pip install '.[anthropic]'`.
 
 ### Wikimedia Commons image sourcing
 
-Set `images.mode: wikimedia` to search for openly licensed images. AutoBlog accepts public-domain, CC0, CC BY and CC BY-SA raster images, rejects non-commercial/no-derivatives licenses, and adds visible creator and license attribution to the article. A JSON attribution record is saved under `out/`.
+Set `images.mode: wikimedia`. AutoBlog selects public-domain, CC0, CC BY or CC BY-SA raster images, excludes non-commercial/no-derivatives licenses, and inserts visible creator and license attribution. Review the original file page before publishing. See [Wikimedia guide](docs/wikimedia.md).
 
-No API key or optional dependency is required. Review the original Commons file page before publishing, especially for commercial use and ShareAlike terms.
+### WordPress publishing
 
-Guide: [Wikimedia Commons image sourcing](docs/wikimedia.md).
+Set `publishing.platform: wordpress`, map every configured content category to its WordPress category ID, and add `WORDPRESS_SITE_URL`, `WORDPRESS_USERNAME` and `WORDPRESS_APP_PASSWORD`. Use a dedicated WordPress user and Application Password. See [WordPress guide](docs/wordpress.md).
+
+### Supabase durable state
+
+Set `state.backend: supabase`, choose a unique `state.supabase.blog_key`, run the supplied SQL schema, and configure `SUPABASE_URL` plus `SUPABASE_SERVICE_ROLE_KEY`. The service-role key stays in `.env` or GitHub Secrets. See [Supabase guide](docs/supabase-state.md).
+
+### Local multi-publication dashboard
+
+Install `python -m pip install '.[dashboard]'` and run `autoblog dashboard`. The local-only dashboard lists profiles, launches preview/draft runs and displays recent state history. See [Dashboard guide](docs/dashboard.md).
 
 ### Cloudflare Workers AI + R2
 
@@ -287,10 +303,11 @@ All publication-specific values belong in `config/settings.yml`. Keep secrets in
 | `content.categories` | Allowed category labels |
 | `content.min_words` / `max_words` | Article length bounds |
 | `research.feeds` | RSS/Atom source URLs |
-| `llm.provider`, `llm.model` | Primary AI provider and model identifier |
-| `llm.fallback` | Optional secondary provider and model for automatic failover |
-| `publishing.platform` | `blogger` or `wordpress` |
+| `llm.provider`, `llm.model` | Gemini or Anthropic provider and model |
+| `llm.fallback` | Optional secondary provider/model for automatic failover |
 | `images.mode` | `none`, `cloudflare` or `wikimedia` |
+| `publishing.platform` | `blogger` or `wordpress` |
+| `state.backend` | `local` or `supabase` |
 
 Full guide: [Configuration](docs/configuration.md).
 
@@ -308,8 +325,8 @@ PyPI publication is not active until the project is registered/configured on PyP
 
 ## 🛡️ Security and repository governance
 
-- Never commit API keys, OAuth tokens, Discord webhooks or R2 credentials.
-- Keep `config/settings.yml` and `.env` private.
+- Never commit API keys, OAuth tokens, WordPress Application Passwords, Supabase service-role keys, Discord webhooks or R2 credentials.
+- Keep `config/settings.yml`, `config/profiles/` and `.env` private.
 - Use dry-run and Blogger draft mode before live publishing.
 - Avoid automatic retries for ambiguous remote create requests.
 - Review generated content and source claims before publication.
@@ -336,24 +353,23 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Anthropic provider and automatic failover
 - [x] Wikimedia Commons image search and attribution
 - [x] WordPress publishing adapter
-- [x] Supabase durable external state backend
+- [x] Supabase durable state backend
 - [x] Local multi-publication dashboard
 - [ ] First public PyPI release
 
 ## 📚 Documentation
 
 - [Architecture](docs/architecture.md)
-- [Installation overview](docs/installation.md)
+- [Installation](docs/installation.md)
 - [Windows installation](docs/windows.md)
-- [Linux installation](docs/linux.md)
 - [Local CLI](docs/local-cli.md)
 - [Configuration](docs/configuration.md)
 - [API keys and secrets](docs/secrets.md)
 - [Discord notifications and slash-command Worker](docs/discord.md)
 - [Cloudflare](docs/cloudflare.md)
-- [Wikimedia Commons images](docs/wikimedia.md)
-- [WordPress publishing](docs/wordpress.md)
-- [Supabase durable state](docs/supabase-state.md)
+- [Wikimedia Commons](docs/wikimedia.md)
+- [WordPress](docs/wordpress.md)
+- [Supabase state](docs/supabase-state.md)
 - [Local dashboard](docs/dashboard.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
