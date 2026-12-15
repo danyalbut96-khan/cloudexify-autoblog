@@ -4,27 +4,53 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloudexify-autoblog"
-version = "0.1.0"
-description = "Configurable, GitHub Actions-first blog automation."
+version = "0.2.0"
+description = "Configurable blog automation for GitHub Actions and local terminals."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
+authors = [{ name = "Cloudexify" }]
+keywords = ["blogging", "automation", "ai", "rss", "blogger", "github-actions"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP",
+]
 dependencies = [
   "feedparser>=6.0,<7",
   "google-genai>=1.0,<2",
+  "python-dotenv>=1.0,<2",
   "PyYAML>=6.0,<7",
   "requests>=2.32,<3",
   "trafilatura>=2.0,<3",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0,<9", "ruff>=0.9,<1"]
+cloudflare = ["boto3>=1.35,<2"]
+dev = ["build>=1.2,<2", "pytest>=8.0,<9", "ruff>=0.9,<1", "twine>=6,<7"]
+all = ["boto3>=1.35,<2"]
 
 [project.scripts]
 autoblog = "autoblog.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/danyalbut96-khan/cloudexify-autoblog"
+Repository = "https://github.com/danyalbut96-khan/cloudexify-autoblog"
+Issues = "https://github.com/danyalbut96-khan/cloudexify-autoblog/issues"
+Changelog = "https://github.com/danyalbut96-khan/cloudexify-autoblog/blob/main/CHANGELOG.md"
+
 [tool.setuptools.packages.find]
 include = ["autoblog*"]
+
+[tool.setuptools.package-data]
+autoblog = ["templates/*.yml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
