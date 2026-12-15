@@ -37,10 +37,12 @@ def load_config(path: str | Path = "config/settings.yml") -> dict[str, Any]:
         raise ConfigError(f"Invalid YAML in {config_path}: {exc}") from exc
     if not isinstance(data, dict):
         raise ConfigError("The configuration root must be a YAML mapping.")
-    model_override = os.getenv("GEMINI_MODEL", "").strip()
-    if model_override:
-        llm = data.setdefault("llm", {})
-        if isinstance(llm, dict):
+    llm = data.setdefault("llm", {})
+    if isinstance(llm, dict):
+        provider = llm.get("provider", "gemini")
+        model_key = "GEMINI_MODEL" if provider == "gemini" else "ANTHROPIC_MODEL"
+        model_override = os.getenv(model_key, "").strip()
+        if model_override:
             llm["model"] = model_override
     validate_config(data)
     return data
