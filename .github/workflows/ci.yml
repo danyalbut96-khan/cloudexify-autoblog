@@ -38,7 +38,10 @@ jobs:
           python -m build
           python -m twine check --strict dist/*
       - name: Validate Discord Worker syntax
-        run: |\n          node --check discord-worker/src/index.js\n          node --check discord-worker/scripts/register-commands.mjs\n          cd discord-worker && npm test
+        run: |
+          node --check discord-worker/src/index.js
+          node --check discord-worker/scripts/register-commands.mjs
+          cd discord-worker && npm test
 
   windows:
     name: Windows installation and CLI smoke test
