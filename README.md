@@ -84,9 +84,9 @@ flowchart TD
 | Wikimedia Commons openly licensed image sourcing with attribution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
 | Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Supabase durable state backend | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Multi-blog web dashboard | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 
-| Wikimedia Commons sourcing | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
-| WordPress and additional publishing adapters | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 | Dashboard and multi-blog management | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
 
 The status table distinguishes shipped functionality from future work. Optional integrations are not required to run the core engine. The slash-command Worker is a separate Cloudflare deployment.
@@ -330,7 +330,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] Anthropic provider and automatic failover
 - [x] Wikimedia Commons image search and attribution
 - [x] WordPress publishing adapter
-- [ ] Durable external state backend and multi-blog dashboard
+- [x] Supabase durable external state backend
+- [ ] Multi-blog web dashboard
 - [ ] First public PyPI release
 
 ## 📚 Documentation
@@ -346,6 +347,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 - [Cloudflare](docs/cloudflare.md)
 - [Wikimedia Commons images](docs/wikimedia.md)
 - [WordPress publishing](docs/wordpress.md)
+- [Supabase durable state](docs/supabase-state.md)
 - [Release and packaging](docs/release-and-packaging.md)
 - [Branch protection](docs/branch-protection.md)
 - [Troubleshooting](docs/troubleshooting.md)
