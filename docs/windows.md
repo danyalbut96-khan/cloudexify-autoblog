@@ -18,7 +18,7 @@ From PowerShell in the cloned repository:
     Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
     .\scripts\install-windows.ps1
 
-The execution-policy setting applies only to the current PowerShell process. The installer checks Python, creates an isolated virtual environment, updates pip, installs AutoBlog with Cloudflare's optional dependency, starts the setup wizard and validates the configuration.
+The execution-policy setting applies only to the current PowerShell process. The installer checks Python, creates an isolated virtual environment, updates pip, installs AutoBlog with the optional integration bundle, starts the setup wizard and validates the configuration. The bundle includes Anthropic, Cloudflare and the local dashboard.
 
 Skip optional Cloudflare packages:
 
