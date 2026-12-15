@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from urllib.parse import urlparse
 
 import feedparser
@@ -29,7 +29,7 @@ def _session() -> requests.Session:
 
 
 def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20) -> list[Candidate]:
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
+    cutoff = datetime.now(UTC) - timedelta(hours=max_age_hours)
     found: list[Candidate] = []
     session = _session()
     for feed in feeds:
