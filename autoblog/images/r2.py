@@ -4,6 +4,8 @@ import os
 import re
 from urllib.parse import urlparse
 
+import requests
+
 
 class R2StorageError(RuntimeError):
     pass
@@ -52,4 +54,17 @@ class R2Storage:
             self.client.head_object(Bucket=self.bucket, Key=key)
         except Exception as exc:
             raise R2StorageError(f"R2 upload or object verification failed: {type(exc).__name__}") from exc
-        return f"{self.public_url}/{key}"
+        public_url = f"{self.public_url}/{key}"
+        try:
+            with requests.get(public_url, timeout=25, stream=True, allow_redirects=True) as response:
+                if response.status_code != 200:
+                    raise R2StorageError(f"R2 public URL returned HTTP {response.status_code}.")
+                final = urlparse(response.url)
+                if final.scheme != "https" or not final.hostname:
+                    raise R2StorageError("R2 public URL redirected to a non-HTTPS destination.")
+                first = next(response.iter_content(chunk_size=16), b"")
+                if first[:16] != data[:16]:
+                    raise R2StorageError("R2 public URL did not return the uploaded image bytes.")
+        except requests.RequestException as exc:
+            raise R2StorageError(f"R2 public URL verification failed: {type(exc).__name__}") from exc
+        return public_url
