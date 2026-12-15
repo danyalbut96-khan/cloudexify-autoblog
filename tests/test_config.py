@@ -41,3 +41,39 @@ def test_gemini_model_environment_override(tmp_path, monkeypatch):
     monkeypatch.setenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     loaded = load_config(config_path)
     assert loaded["llm"]["model"] == "gemini-3.5-flash-lite"
+
+
+def test_invalid_word_limits_raise_config_error():
+    cfg = valid_config()
+    cfg["content"]["min_words"] = "not-a-number"
+    with pytest.raises(ConfigError, match="content.min_words"):
+        validate_config(cfg)
+
+
+def test_max_words_must_not_be_lower_than_min_words():
+    cfg = valid_config()
+    cfg["content"]["min_words"] = 900
+    cfg["content"]["max_words"] = 800
+    with pytest.raises(ConfigError, match="greater than or equal"):
+        validate_config(cfg)
+
+
+def test_feed_urls_must_use_https():
+    cfg = valid_config()
+    cfg["research"] = {"feeds": [{"name": "Unsafe", "url": "http://example.com/feed"}]}
+    with pytest.raises(ConfigError, match="valid HTTPS URL"):
+        validate_config(cfg)
+
+
+def test_cloudflare_image_mode_requires_a_model():
+    cfg = valid_config()
+    cfg["images"] = {"mode": "cloudflare", "model": ""}
+    with pytest.raises(ConfigError, match="images.model"):
+        validate_config(cfg)
+
+
+def test_temperature_must_be_in_supported_range():
+    cfg = valid_config()
+    cfg["llm"]["temperature"] = 3
+    with pytest.raises(ConfigError, match="temperature"):
+        validate_config(cfg)
