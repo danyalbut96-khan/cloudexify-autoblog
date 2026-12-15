@@ -9,7 +9,7 @@ flowchart TD
   C --> D[Configured AI provider + fallback]
   D --> E[Article quality and safe HTML]
   E --> F{Image mode}
-  F -->|none| G[Preview / Blogger]
+  F -->|none or Wikimedia Commons| G[Preview / Blogger / WordPress]
   F -->|Cloudflare| H[Workers AI image]
   H --> I{Dry run?}
   I -->|Yes| J[Local image artifact]
@@ -28,25 +28,25 @@ flowchart TD
 | `autoblog.providers` | AI provider adapters (Gemini and optional Anthropic with failover) |
 | `autoblog.content` | Prompt construction and article generation |
 | `autoblog.quality` | Content and HTML validation |
-| `autoblog.images` | Optional Cloudflare Workers AI and R2 support |
+| `autoblog.images` | Wikimedia Commons sourcing or optional Cloudflare Workers AI and R2 support |
 | `autoblog.publishing` | Publishing adapters (Blogger and WordPress supported) |
 | `autoblog.notify` | Optional Discord webhook notifications |
-| `autoblog.state` | Local duplicate history and publish state |
+| `autoblog.state` | Atomic local JSON or durable Supabase duplicate history and publish state |
 
 ## Execution modes
 
 - **GitHub Actions:** scheduled/manual workflow. GitHub Secrets and Variables are mapped into the process environment. The workflow uses read-only repository permissions; it does not push generated state back to `main`.
-- **Local Windows:** PowerShell installer and isolated virtual environment; the CLI writes previews under `out/` and stores state in `data/state.json`.
+- **Local Windows:** PowerShell installer and isolated virtual environment; the CLI writes previews under `out/` and stores state in `data/state.json` or a configured Supabase table.
 - **Local Linux:** distribution-independent Bash installer with the same Python CLI, configuration and pipeline.
 - **Local scheduler:** users may call the CLI through cron, systemd timers or Windows Task Scheduler. No daemon is installed.
 
-Blogger title lookup is performed before a create request. An ambiguous timed-out create is not automatically replayed. Blogger is the remote duplicate authority across independent GitHub runners.
+Blogger title lookup and WordPress slug lookup are performed before a create request. An ambiguous timed-out create is not automatically replayed. Supabase state can preserve duplicate history across independent GitHub runners.
 
 ## Optional services
 
 - Discord webhook: success/failure notifications.
 - Cloudflare Workers AI: cover image generation.
-- Cloudflare R2: stable public storage for images embedded in live posts.
+- Cloudflare R2: stable public storage for generated images embedded in live posts.\n- Supabase: durable per-publication state across machines and GitHub runners.\n- Wikimedia Commons: openly licensed images with creator and license attribution.
 
 None of these optional services are required for the core pipeline.
 
@@ -63,4 +63,4 @@ None of these optional services are required for the core pipeline.
 | Anthropic provider and automatic failover | Implemented |
 | Wikimedia Commons source search and attribution | Implemented |
 | WordPress publishing adapter | Implemented |
-| Shared external state store / multi-tenant dashboard | Planned |
+| Supabase durable external state store | Implemented |\n| Multi-blog web dashboard | Planned |
