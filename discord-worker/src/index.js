@@ -7,8 +7,10 @@ function json(data, status = 200) {
   });
 }
 
-function hexBytes(hex) {
-  if (!/^[0-9a-f]{128}$/i.test(hex || "")) throw new Error("Invalid Ed25519 key or signature.");
+function hexBytes(hex, expectedLength) {
+  if (!new RegExp("^[0-9a-f]{" + (expectedLength * 2) + "}$", "i").test(hex || "")) {
+    throw new Error("Invalid Ed25519 key or signature.");
+  }
   return new Uint8Array(hex.match(/.{2}/g).map((part) => parseInt(part, 16)));
 }
 
@@ -19,10 +21,10 @@ async function verifyDiscordRequest(request, body, publicKey) {
     const seconds = Number(timestamp);
     if (!Number.isFinite(seconds) || Math.abs(Date.now() / 1000 - seconds) > 300) return false;
     const key = await crypto.subtle.importKey(
-      "raw", hexBytes(publicKey), { name: "Ed25519" }, false, ["verify"],
+      "raw", hexBytes(publicKey, 32), { name: "Ed25519" }, false, ["verify"],
     );
     return await crypto.subtle.verify(
-      { name: "Ed25519" }, key, hexBytes(signature), encoder.encode(timestamp + body),
+      { name: "Ed25519" }, key, hexBytes(signature, 64), encoder.encode(timestamp + body),
     );
   } catch {
     return false;
