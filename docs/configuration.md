@@ -30,7 +30,7 @@ Secrets are loaded from the local `.env` file or injected by GitHub Actions:
 - `GEMINI_MODEL` — optional Gemini model override when Gemini is the primary provider.
 - `ANTHROPIC_API_KEY` — required when Anthropic is used.
 - `ANTHROPIC_MODEL` — optional Anthropic model override when Anthropic is primary.
-- `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN` — required for Blogger publishing.
+- `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN` — required for Blogger publishing.\n- `WORDPRESS_SITE_URL`, `WORDPRESS_USERNAME`, `WORDPRESS_APP_PASSWORD` — required for WordPress publishing.
 - `DISCORD_WEBHOOK_URL` — optional notifications.
 - `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CF_IMAGE_MODEL` — optional image generation.
 - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_BASE_URL` — R2 storage for live image publishing.
