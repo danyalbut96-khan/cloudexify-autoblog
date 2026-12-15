@@ -75,6 +75,33 @@ def _ask_int(label: str, default: int, minimum: int) -> int:
         return value
 
 
+def _ask_id_mapping(label: str, required_names: list[str], current: dict[str, Any]) -> dict[str, int]:
+    while True:
+        default = ", ".join(f"{name}={current[name]}" for name in required_names if name in current)
+        answer = input(f"{label} (Name=ID, comma-separated) [{default}]: ").strip()
+        if not answer:
+            missing = [name for name in required_names if name not in current]
+            if not missing:
+                return {name: int(current[name]) for name in required_names}
+            print("Provide an ID for every category: " + ", ".join(missing))
+            continue
+        mapping: dict[str, int] = {}
+        try:
+            for item in answer.split(","):
+                name, raw_id = item.split("=", 1)
+                mapping[name.strip()] = int(raw_id.strip())
+            if any(not name or item_id < 1 for name, item_id in mapping.items()):
+                raise ValueError
+        except ValueError:
+            print("Use category=positive_integer pairs, for example Guides=3, News=5.")
+            continue
+        missing = [name for name in required_names if name not in mapping]
+        if missing:
+            print("Provide an ID for every category: " + ", ".join(missing))
+            continue
+        return mapping
+
+
 def _save_provider_key(env_target: Path, provider: str) -> None:
     key_name = "GEMINI_API_KEY" if provider == "gemini" else "ANTHROPIC_API_KEY"
     provider_label = "Gemini" if provider == "gemini" else "Anthropic"
@@ -171,7 +198,16 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
         if images["mode"] == "cloudflare":
             images["model"] = _ask("Cloudflare image model", images.get("model", "@cf/black-forest-labs/flux-2-dev"))
 
-        app["publish_mode"] = _ask_choice("Blogger publishing mode", ["draft", "live"], app.get("publish_mode", "draft"))
+        publishing = config.setdefault("publishing", {})
+        publishing["platform"] = _ask_choice(
+            "Publishing platform", ["blogger", "wordpress"], publishing.get("platform", "blogger")
+        )
+        if publishing["platform"] == "wordpress":
+            wordpress = publishing.setdefault("wordpress", {})
+            wordpress["category_ids"] = _ask_id_mapping(
+                "WordPress category IDs", content["categories"], wordpress.get("category_ids", {})
+            )
+        app["publish_mode"] = _ask_choice("Publishing mode", ["draft", "live"], app.get("publish_mode", "draft"))
         if app["publish_mode"] == "live":
             print("WARNING: live mode can publish publicly.")
             confirmation = input("Type LIVE to confirm public publishing: ").strip()
@@ -188,7 +224,7 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
     print(f"Created {target}")
     print("\nNext steps:")
     print(f"  1. Review settings: {target}")
-    print(f"  2. Add GEMINI_API_KEY to {env_target} if you skipped it.")
+    print(f"  2. Add the selected AI provider API key to {env_target} if you skipped it.")
     print("  3. Run: autoblog validate")
     print('  4. Preview: autoblog run --topic "Your first article topic" --dry-run')
     return 0
