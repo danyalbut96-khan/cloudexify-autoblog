@@ -18,7 +18,10 @@ class AnthropicProvider:
             from anthropic import Anthropic
         except ImportError as exc:
             raise ProviderError("Install the Anthropic extra: pip install 'cloudexify-autoblog[anthropic]'.") from exc
-        self.client = Anthropic(api_key=key)
+        try:
+            self.client = Anthropic(api_key=key)
+        except Exception as exc:
+            raise ProviderError(f"Anthropic client initialization failed: {type(exc).__name__}: {exc}") from exc
         self.model = model
 
     def generate_article(self, prompt: str, max_output_tokens: int = 8192,
