@@ -36,7 +36,8 @@ flowchart TD
 ## Execution modes
 
 - **GitHub Actions:** scheduled/manual workflow. GitHub Secrets and Variables are mapped into the process environment. The workflow uses read-only repository permissions; it does not push generated state back to `main`.
-- **Local Windows:** PowerShell installer and isolated virtual environment; the CLI writes previews under `out/` and stores state in `data/state.json`.\n- **Local Linux:** distribution-independent Bash installer with the same Python CLI, configuration and pipeline.
+- **Local Windows:** PowerShell installer and isolated virtual environment; the CLI writes previews under `out/` and stores state in `data/state.json`.
+- **Local Linux:** distribution-independent Bash installer with the same Python CLI, configuration and pipeline.
 - **Local scheduler:** users may call the CLI through cron, systemd timers or Windows Task Scheduler. No daemon is installed.
 
 Blogger title lookup is performed before a create request. An ambiguous timed-out create is not automatically replayed. Blogger is the remote duplicate authority across independent GitHub runners.
