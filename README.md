@@ -200,7 +200,7 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 
 | Secret | Needed for |
 |---|---|
-| `GEMINI_API_KEY` | AI article generation |
+| `GEMINI_API_KEY` | Gemini article generation |\n| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
