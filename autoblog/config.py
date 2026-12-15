@@ -112,8 +112,26 @@ def validate_config(cfg: dict[str, Any]) -> None:
     if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not 0 <= temperature <= 2:
         raise ConfigError("llm.temperature must be a number between 0 and 2.")
 
-    if cfg["publishing"].get("platform") != "blogger":
-        raise ConfigError("The current release supports Blogger publishing.")
+    platform = cfg["publishing"].get("platform")
+    if platform not in {"blogger", "wordpress"}:
+        raise ConfigError("publishing.platform must be 'blogger' or 'wordpress'.")
+    if platform == "wordpress":
+        wordpress = cfg["publishing"].get("wordpress", {})
+        if not isinstance(wordpress, dict):
+            raise ConfigError("publishing.wordpress must be a YAML mapping.")
+        category_ids = wordpress.get("category_ids", {})
+        if not isinstance(category_ids, dict):
+            raise ConfigError("publishing.wordpress.category_ids must be a mapping of category names to IDs.")
+        missing_categories = [name for name in categories if name not in category_ids]
+        if missing_categories:
+            raise ConfigError("Missing WordPress category IDs for: " + ", ".join(missing_categories))
+        for name, value in category_ids.items():
+            _integer(value, f"publishing.wordpress.category_ids.{name}", 1, 2147483647)
+        tag_ids = wordpress.get("tag_ids", {})
+        if not isinstance(tag_ids, dict):
+            raise ConfigError("publishing.wordpress.tag_ids must be a mapping of tag names to IDs.")
+        for name, value in tag_ids.items():
+            _integer(value, f"publishing.wordpress.tag_ids.{name}", 1, 2147483647)
 
     research = cfg.setdefault("research", {})
     if not isinstance(research, dict):
