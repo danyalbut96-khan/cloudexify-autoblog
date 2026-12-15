@@ -1,26 +1,27 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloudexify-autoblog"
 version = "0.2.0a1"
-description = "Configurable blog automation for GitHub Actions and local terminals."
+description = "Cross-platform AI blog automation for local systems and GitHub Actions."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-THIRD-PARTY.md"]
 authors = [{ name = "Cloudexify" }]
 keywords = ["blogging", "automation", "ai", "rss", "blogger", "github-actions"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Internet :: WWW/HTTP",
 ]
 dependencies = [
