@@ -32,8 +32,8 @@ if ! "$PYTHON" -c 'import venv' >/dev/null 2>&1; then
 fi
 if [[ ! -x .venv/bin/python ]]; then "$PYTHON" -m venv .venv; fi
 .venv/bin/python -m pip install --upgrade pip
-if (( SKIP_CLOUDFLARE )); then .venv/bin/python -m pip install .
-else .venv/bin/python -m pip install '.[cloudflare]'; fi
+if (( SKIP_CLOUDFLARE )); then .venv/bin/python -m pip install '.[anthropic,dashboard]'
+else .venv/bin/python -m pip install '.[all]'; fi
 echo "Installation completed. CLI: .venv/bin/autoblog"
 if (( ! SKIP_SETUP )); then
   .venv/bin/autoblog init
