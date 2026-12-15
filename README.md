@@ -35,7 +35,7 @@ No Cloudexify account, paid dashboard or always-on Cloudexify server is required
 - **Niche-independent:** technology, education, travel, food, business, finance or your own subject.
 - **Three deployment paths:** local Windows 10/11, local Linux distributions, or GitHub Actions with optional Cloudflare services.
 - **Configuration-first:** publication name, niche, audience, language, tone, categories, feeds and publishing mode are not hard-coded.
-- **AI-assisted writing:** Gemini provider with structured article output.
+- **AI-assisted writing:** Gemini and optional Anthropic providers, structured article output and automatic failover.
 - **Research input:** RSS/Atom feed collection or a manually supplied topic.
 - **Editorial guardrails:** title and description limits, word counts, heading requirements, allowed categories, duplicate-title checks and HTML allow-list validation.
 - **Preview before publishing:** dry-run HTML output and generated image artifacts.
@@ -71,6 +71,7 @@ flowchart TD
 | GitHub Actions scheduled/manual execution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | RSS/Atom research and manual topics | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Gemini article generation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
+| Anthropic provider and automatic failover | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Quality and safe HTML validation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Blogger draft/live publishing | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
 | Discord webhook notifications | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
@@ -259,7 +260,8 @@ All publication-specific values belong in `config/settings.yml`. Keep secrets in
 | `content.categories` | Allowed category labels |
 | `content.min_words` / `max_words` | Article length bounds |
 | `research.feeds` | RSS/Atom source URLs |
-| `llm.model` | Gemini model identifier |
+| `llm.provider`, `llm.model` | Primary AI provider and model identifier |
+| `llm.fallback` | Optional secondary provider and model for automatic failover |
 | `images.mode` | `none` or `cloudflare` |
 
 Full guide: [Configuration](docs/configuration.md).
