@@ -32,8 +32,11 @@ class StateStore:
         else:
             self.data = {"published": []}
 
+    def entries(self) -> list[dict]:
+        return [item for item in self.data["published"] if isinstance(item, dict)]
+
     def titles(self) -> set[str]:
-        return {_title_key(item.get("title", "")) for item in self.data["published"] if isinstance(item, dict)}
+        return {_title_key(item.get("title", "")) for item in self.entries()}
 
     def record(self, article: dict, result: dict) -> None:
         post = result.get("post", {})
@@ -89,11 +92,11 @@ class SupabaseStateStore:
                 "Check the table schema, API permissions and service-role key."
             )
 
-    def titles(self) -> set[str]:
+    def entries(self) -> list[dict]:
         try:
             response = self.session.get(
                 self.endpoint,
-                params={"select": "title", "blog_key": f"eq.{self.blog_key}"},
+                params={"select": "title,category,status,post_id,url,updated_at", "blog_key": f"eq.{self.blog_key}"},
                 headers=self.headers,
                 timeout=30,
             )
@@ -105,7 +108,10 @@ class SupabaseStateStore:
             raise StateError("Supabase returned invalid state JSON.") from exc
         if not isinstance(rows, list):
             raise StateError("Supabase state lookup returned an unexpected response.")
-        return {_title_key(row.get("title", "")) for row in rows if isinstance(row, dict)}
+        return [row for row in rows if isinstance(row, dict)]
+
+    def titles(self) -> set[str]:
+        return {_title_key(row.get("title", "")) for row in self.entries()}
 
     def record(self, article: dict, result: dict) -> None:
         post = result.get("post", {})
