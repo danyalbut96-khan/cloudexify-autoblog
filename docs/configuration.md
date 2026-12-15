@@ -7,7 +7,7 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 - `app`: publication name, audience, niche, language, timezone and publish mode.
 - `content`: category allow-list, article type, minimum/maximum article length, headings, tone and editorial instructions.
 - `research`: RSS/Atom feed list, maximum age, candidate limit and request timeout.
-- `llm`: Gemini provider, model, output token cap and temperature.
+- `llm`: Gemini or Anthropic primary provider, model, optional fallback provider/model, output token cap and temperature.
 - `publishing`: currently Blogger.
 - `images`: `none` or `cloudflare`; Cloudflare image generation is optional and its model is user-configurable.
 - `quality`: duplicate-title and HTML/content validation policy.
@@ -15,7 +15,8 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 ## Supported values
 
 - `app.publish_mode`: `draft` or `live`.
-- `llm.provider`: `gemini`.
+- `llm.provider`: `gemini` or `anthropic`.
+- `llm.fallback.enabled`: `true` or `false`; when enabled, configure a different provider and its model.
 - `publishing.platform`: `blogger`.
 - `images.mode`: `none` or `cloudflare`.
 
@@ -26,7 +27,9 @@ The application rejects unsupported providers and publishing platforms instead o
 Secrets are loaded from the local `.env` file or injected by GitHub Actions:
 
 - `GEMINI_API_KEY` — required for generation.
-- `GEMINI_MODEL` — optional model override; takes precedence over `llm.model` in YAML.
+- `GEMINI_MODEL` — optional Gemini model override when Gemini is the primary provider.
+- `ANTHROPIC_API_KEY` — required when Anthropic is used.
+- `ANTHROPIC_MODEL` — optional Anthropic model override when Anthropic is primary.
 - `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN` — required for Blogger publishing.
 - `DISCORD_WEBHOOK_URL` — optional notifications.
 - `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CF_IMAGE_MODEL` — optional image generation.
