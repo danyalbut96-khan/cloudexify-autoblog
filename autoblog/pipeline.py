@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import re
 from html import escape
@@ -33,8 +34,39 @@ def _slug(value: str) -> str:
 
 def _add_cover_image(article: dict, cfg: dict, slug: str, dry_run: bool) -> str | None:
     image_cfg = cfg.get("images", {})
-    if image_cfg.get("mode", "none") != "cloudflare":
+    mode = image_cfg.get("mode", "none")
+    if mode == "none":
         return None
+    if mode == "wikimedia":
+        from autoblog.images.wikimedia import WikimediaCommonsProvider
+
+        image = WikimediaCommonsProvider().search(
+            f"{article['title']} {cfg['app']['niche']}"
+        )
+        attribution_path = Path("out", f"{slug}-image-attribution.json")
+        attribution_path.parent.mkdir(parents=True, exist_ok=True)
+        attribution_path.write_text(json.dumps({
+            "provider": "Wikimedia Commons",
+            "image_url": image.image_url,
+            "file_page": image.page_url,
+            "file_title": image.page_title,
+            "artist": image.artist,
+            "license": image.license_name,
+            "license_url": image.license_url,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        if image_cfg.get("insert_in_article", True):
+            image_html = (
+                f'<p><img src="{escape(image.image_url, quote=True)}" '
+                f'alt="{escape(image.alt_text, quote=True)}" loading="lazy"></p>\\n'
+                f'<p>Image: <a href="{escape(image.page_url, quote=True)}">'
+                f'{escape(image.page_title)}</a> by {escape(image.artist)}; '
+                f'licensed under <a href="{escape(image.license_url, quote=True)}">'
+                f'{escape(image.license_name)}</a>.</p>\\n'
+            )
+            article["body_html"] = image_html + article["body_html"]
+        return str(attribution_path)
+    if mode != "cloudflare":
+        raise RuntimeError(f"Unsupported image mode: {mode}")
     from autoblog.images.cloudflare import CloudflareImageProvider
     from autoblog.images.r2 import R2Storage, image_extension
 
