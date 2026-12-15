@@ -21,9 +21,9 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command")
 
-    init = commands.add_parser("init", help="Create a starter config file.")
+    init = commands.add_parser("init", help="Create starter configuration and local environment files.")
     init.add_argument("--config", default="config/settings.yml")
-    init.add_argument("--force", action="store_true", help="Replace an existing config file.")
+    init.add_argument("--force", action="store_true", help="Replace an existing configuration file.")
 
     validate = commands.add_parser("validate", help="Validate the publication configuration.")
     validate.add_argument("--config", default="config/settings.yml")
@@ -43,10 +43,19 @@ def _init_config(path: str, force: bool) -> int:
         print(f"Config already exists: {target} (use --force to replace it)")
         return 2
     target.parent.mkdir(parents=True, exist_ok=True)
-    template = files("autoblog").joinpath("templates/settings.example.yml")
-    shutil.copyfile(template, target)
+    shutil.copyfile(files("autoblog").joinpath("templates/settings.example.yml"), target)
+    env_target = Path(".env")
+    if not env_target.exists():
+        shutil.copyfile(files("autoblog").joinpath("templates/env.example"), env_target)
+        try:
+            env_target.chmod(0o600)
+        except OSError:
+            pass
+        print("Created .env with empty placeholders (permissions set to owner-only where supported).")
+    else:
+        print("Kept existing .env file unchanged.")
     print(f"Created {target}")
-    print("Next: edit the file, set GEMINI_API_KEY, then run: autoblog validate")
+    print("Next: edit config/.env, then run: autoblog validate")
     return 0
 
 
@@ -75,7 +84,6 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help()
         return 0
 
-    cfg = None
     notifier = DiscordNotifier()
     notify = not args.no_notify
     try:
