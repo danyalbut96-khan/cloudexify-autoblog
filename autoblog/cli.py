@@ -225,8 +225,10 @@ def _init_config(path: str, force: bool, defaults: bool = False) -> int:
     print("\nNext steps:")
     print(f"  1. Review settings: {target}")
     print(f"  2. Add the selected AI provider API key to {env_target} if you skipped it.")
-    print("  3. Run: autoblog validate")
-    print('  4. Preview: autoblog run --topic "Your first article topic" --dry-run')
+    if config.get("publishing", {}).get("platform") == "wordpress":
+        print(f"  3. Add WORDPRESS_SITE_URL, WORDPRESS_USERNAME and WORDPRESS_APP_PASSWORD to {env_target}.")
+    print("  4. Run: autoblog validate")
+    print('  5. Preview: autoblog run --topic "Your first article topic" --dry-run')
     return 0
 
 
