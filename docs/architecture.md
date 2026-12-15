@@ -6,7 +6,7 @@ Cloudexify AutoBlog is a single Python application with three supported deployme
 flowchart TD
   A[GitHub Actions / Windows CLI / Linux CLI] --> B[Load YAML + environment]
   B --> C[RSS research or manual topic]
-  C --> D[Gemini provider]
+  C --> D[Configured AI provider + fallback]
   D --> E[Article quality and safe HTML]
   E --> F{Image mode}
   F -->|none| G[Preview / Blogger]
@@ -25,7 +25,7 @@ flowchart TD
 | `autoblog.cli` | Local CLI commands: init, validate, run |
 | `autoblog.config` | YAML loading and configuration validation |
 | `autoblog.research` | RSS/Atom topic discovery |
-| `autoblog.providers` | AI provider adapters (Gemini currently supported) |
+| `autoblog.providers` | AI provider adapters (Gemini and optional Anthropic with failover) |
 | `autoblog.content` | Prompt construction and article generation |
 | `autoblog.quality` | Content and HTML validation |
 | `autoblog.images` | Optional Cloudflare Workers AI and R2 support |
