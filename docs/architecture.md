@@ -1,6 +1,6 @@
 # Architecture
 
-Cloudexify AutoBlog is a single Python application with three supported deployment paths: local Windows 10/11, local Linux distributions, or a short-lived GitHub Actions runner. All use the same Python package, configuration loader and pipeline. Both call the same CLI, configuration loader and pipeline.
+Cloudexify AutoBlog is a single Python application with three supported deployment paths: local Windows 10/11, local Linux distributions, or a short-lived GitHub Actions runner. All use the same Python package, configuration loader and pipeline.
 
 ```mermaid
 flowchart TD
@@ -58,7 +58,7 @@ None of these optional services are required for the core pipeline.
 | RSS/Atom + Gemini + Blogger | Implemented |
 | Discord webhook notifications | Implemented |
 | Cloudflare Workers AI + R2 | Implemented |
-| Discord slash-command Worker | Planned |
+| Discord slash-command Worker | Implemented |
 | Anthropic fallback | Planned |
 | Wikimedia Commons source search | Planned |
 | WordPress and more platforms | Planned |
