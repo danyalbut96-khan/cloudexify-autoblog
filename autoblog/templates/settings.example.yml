@@ -39,7 +39,7 @@ publishing:
   platform: "blogger"
 
 images:
-  mode: "none" # none | cloudflare
+  mode: "none" # none | cloudflare | wikimedia
   model: "@cf/black-forest-labs/flux-2-dev"
   insert_in_article: true
 
