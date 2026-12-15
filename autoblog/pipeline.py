@@ -40,7 +40,7 @@ def _add_cover_image(article: dict, cfg: dict, slug: str, dry_run: bool) -> str 
     if mode == "wikimedia":
         from autoblog.images.wikimedia import WikimediaCommonsProvider
 
-        image = WikimediaCommonsProvider().search(
+        image = WikimediaCommonsProvider(timeout=int(cfg.get('research', {}).get('request_timeout_seconds', 20))).search(
             f"{article['title']} {cfg['app']['niche']}"
         )
         attribution_path = Path("out", f"{slug}-image-attribution.json")
