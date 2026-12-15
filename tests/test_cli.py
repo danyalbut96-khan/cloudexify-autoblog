@@ -36,7 +36,7 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
         "Example Journal", "Small business", "Business owners", "English", "America/New_York",
         "Professional and practical", "Guides", "Guides, News", "analysis", "900", "1600",
         "gemini", "gemini-3.5-flash-lite", "yes", "anthropic", "claude-haiku-4-5",
-        "cloudflare", "@cf/black-forest-labs/flux-2-dev", "live", "LIVE",
+        "cloudflare", "@cf/black-forest-labs/flux-2-dev", "blogger", "live", "LIVE",
     ])
     monkeypatch.setattr("sys.stdin.isatty", lambda: True)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
@@ -57,3 +57,11 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
     assert config["images"]["mode"] == "cloudflare"
     assert config["images"]["model"] == "@cf/black-forest-labs/flux-2-dev"
     assert config["app"]["publish_mode"] == "live"
+
+
+def test_wordpress_category_id_mapping_prompt(monkeypatch):
+    answers = iter(["Guides=3, News=5"])
+    monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
+    from autoblog.cli import _ask_id_mapping
+
+    assert _ask_id_mapping("Category IDs", ["Guides", "News"], {}) == {"Guides": 3, "News": 5}
