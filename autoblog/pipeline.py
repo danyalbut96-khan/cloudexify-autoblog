@@ -9,7 +9,7 @@ from pathlib import Path
 from autoblog.content.generator import generate
 from autoblog.quality import validate_article
 from autoblog.research.rss import collect
-from autoblog.state import StateStore
+from autoblog.state import create_state_store
 
 
 def choose_topic(cfg: dict, topic: str | None = None) -> tuple[str, str]:
@@ -97,7 +97,7 @@ def _add_cover_image(article: dict, cfg: dict, slug: str, dry_run: bool) -> str 
 def run(cfg: dict, topic: str | None = None, dry_run: bool = True) -> dict:
     title, source_text = choose_topic(cfg, topic)
     article = generate(cfg, title, source_text)
-    state = StateStore()
+    state = create_state_store(cfg)
     errors = validate_article(article, cfg, state.titles())
     if errors:
         raise RuntimeError("Quality gate rejected article:\n- " + "\n- ".join(errors))
