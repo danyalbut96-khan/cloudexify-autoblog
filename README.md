@@ -229,7 +229,7 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
 | `BLOGGER_REFRESH_TOKEN` | Blogger publishing |
 
-Only the selected AI provider key is required for a dry-run; configure both provider keys when automatic fallback is enabled. Blogger OAuth or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables; set `WORDPRESS_APP_PASSWORD` as a Secret. For Supabase, set `SUPABASE_URL` as a Variable and `SUPABASE_SERVICE_ROLE_KEY` as a Secret.
+For a minimal dry-run with local state and no image generation, only the selected AI provider key is required. If you enable Supabase state or Cloudflare images, their credentials are also required. Configure both provider keys when automatic fallback is enabled. Blogger OAuth or WordPress credentials are required when publishing. For WordPress, set `WORDPRESS_SITE_URL` and `WORDPRESS_USERNAME` as GitHub Variables; set `WORDPRESS_APP_PASSWORD` as a Secret. For Supabase, set `SUPABASE_URL` as a Variable and `SUPABASE_SERVICE_ROLE_KEY` as a Secret.
 
 ## 🔌 Optional integrations
 
