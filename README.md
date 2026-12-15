@@ -206,7 +206,8 @@ Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and 
 | Secret | Needed for |
 |---|---|
 | `GEMINI_API_KEY` | Gemini article generation |
-| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |\n| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |
+| `ANTHROPIC_API_KEY` | Anthropic article generation or fallback |
+| `WORDPRESS_APP_PASSWORD` | WordPress REST publishing |
 | `BLOGGER_BLOG_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_ID` | Blogger publishing |
 | `BLOGGER_CLIENT_SECRET` | Blogger publishing |
@@ -275,7 +276,8 @@ All publication-specific values belong in `config/settings.yml`. Keep secrets in
 | `content.min_words` / `max_words` | Article length bounds |
 | `research.feeds` | RSS/Atom source URLs |
 | `llm.provider`, `llm.model` | Primary AI provider and model identifier |
-| `llm.fallback` | Optional secondary provider and model for automatic failover |\n| `publishing.platform` | `blogger` or `wordpress` |
+| `llm.fallback` | Optional secondary provider and model for automatic failover |
+| `publishing.platform` | `blogger` or `wordpress` |
 | `images.mode` | `none`, `cloudflare` or `wikimedia` |
 
 Full guide: [Configuration](docs/configuration.md).
