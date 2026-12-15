@@ -34,7 +34,8 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     answers = iter([
         "Example Journal", "Small business", "Business owners", "English", "America/New_York",
-        "Professional and practical", "Guides", "Guides, News", "gemini-3.5-flash-lite",
+        "Professional and practical", "Guides", "Guides, News", "analysis", "900", "1600",
+        "gemini-2.5-flash", "cloudflare", "@cf/black-forest-labs/flux-2-dev", "live", "LIVE",
     ])
     monkeypatch.setattr("sys.stdin.isatty", lambda: True)
     monkeypatch.setattr("builtins.input", lambda prompt: next(answers))
@@ -44,4 +45,10 @@ def test_init_wizard_collects_publication_settings(tmp_path, monkeypatch):
     assert config["app"]["name"] == "Example Journal"
     assert config["app"]["niche"] == "Small business"
     assert config["content"]["categories"] == ["Guides", "News"]
-    assert config["app"]["publish_mode"] == "draft"
+    assert config["content"]["article_type"] == "analysis"
+    assert config["content"]["min_words"] == 900
+    assert config["content"]["max_words"] == 1600
+    assert config["llm"]["model"] == "gemini-2.5-flash"
+    assert config["images"]["mode"] == "cloudflare"
+    assert config["images"]["model"] == "@cf/black-forest-labs/flux-2-dev"
+    assert config["app"]["publish_mode"] == "live"
