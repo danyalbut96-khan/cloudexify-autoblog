@@ -22,7 +22,7 @@ flowchart TD
 
 | Module | Responsibility |
 |---|---|
-| `autoblog.cli` | Local CLI commands: init, validate, run |
+| `autoblog.cli` | Local CLI commands: init, validate, run, dashboard |\n| `autoblog.dashboard` | Token-protected local multi-publication dashboard |
 | `autoblog.config` | YAML loading and configuration validation |
 | `autoblog.research` | RSS/Atom topic discovery |
 | `autoblog.providers` | AI provider adapters (Gemini and optional Anthropic with failover) |
@@ -38,7 +38,7 @@ flowchart TD
 - **GitHub Actions:** scheduled/manual workflow. GitHub Secrets and Variables are mapped into the process environment. The workflow uses read-only repository permissions; it does not push generated state back to `main`.
 - **Local Windows:** PowerShell installer and isolated virtual environment; the CLI writes previews under `out/` and stores state in `data/state.json` or a configured Supabase table.
 - **Local Linux:** distribution-independent Bash installer with the same Python CLI, configuration and pipeline.
-- **Local scheduler:** users may call the CLI through cron, systemd timers or Windows Task Scheduler. No daemon is installed.
+- **Local dashboard:** optional FastAPI dashboard lists private profiles, starts preview/draft runs and displays recent state history. It binds to localhost only.\n- **Local scheduler:** users may call the CLI through cron, systemd timers or Windows Task Scheduler. No daemon is installed.
 
 Blogger title lookup and WordPress slug lookup are performed before a create request. An ambiguous timed-out create is not automatically replayed. Supabase state can preserve duplicate history across independent GitHub runners.
 
@@ -66,4 +66,4 @@ None of these optional services are required for the core pipeline.
 | Wikimedia Commons source search and attribution | Implemented |
 | WordPress publishing adapter | Implemented |
 | Supabase durable external state store | Implemented |
-| Multi-blog web dashboard | Planned |
+| Local multi-publication dashboard | Implemented |
