@@ -50,7 +50,7 @@ You can activate the environment with .\.venv\Scripts\Activate.ps1, then use aut
 
 ## Configuration choices
 
-The setup wizard writes selected values to config/settings.yml. Publication name, niche, audience, language, timezone, article tone/type, categories, word limits and Gemini model are configurable. The image mode is none or cloudflare. Blogger publishing mode is draft or live. Choose draft first; live mode can publish publicly.
+The setup wizard writes selected values to config/settings.yml. Publication name, niche, audience, language, timezone, article tone/type, categories, word limits and Gemini model are configurable. The image mode is none, cloudflare or wikimedia. Wikimedia mode adds visible license attribution. Blogger publishing mode is draft or live. Choose draft first; live mode can publish publicly.
 
 Edit config\settings.yml in Notepad or VS Code to change selections later. Run autoblog validate after editing. A non-empty GEMINI_MODEL in .env overrides llm.model in YAML.
 
