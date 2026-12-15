@@ -36,6 +36,13 @@ llm:
   max_output_tokens: 8192
   temperature: 0.4
 
+state:
+  backend: "local" # local | supabase
+  path: "data/state.json"
+  supabase:
+    blog_key: "main-publication"
+    table: "autoblog_state"
+
 publishing:
   platform: "blogger"
 
