@@ -68,7 +68,7 @@ This creates starter files without prompts. Add your key to `.env` manually.
 | `llm.model` | Gemini model identifier | Technical admin |
 | `.env` values | API keys, OAuth tokens, webhooks and storage credentials | System admin only |
 
-Never share or commit `.env`. The Gemini API key is required for generation; Blogger credentials are only required when publishing.
+Never share or commit `.env`. The API key for the selected AI provider is required for generation. Configure both provider keys when automatic fallback is enabled; Blogger credentials are only required when publishing.
 
 ## Validate and preview
 
