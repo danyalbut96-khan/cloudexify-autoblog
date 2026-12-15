@@ -191,8 +191,7 @@ See [Local CLI Guide](docs/local-cli.md).
 GitHub Actions is useful when you want scheduled automation without maintaining a server.
 
 1. Fork this repository.
-2. Copy `config/settings.example.yml` to `config/settings.yml` in your fork.
-3. Customize your publication configuration.
+2. Customize the tracked `config/settings.example.yml` in your fork (publication name, niche, categories, feeds, providers and state backend). The workflow copies it to the ignored runtime `config/settings.yml` automatically.
 4. Add the required values under **Settings → Secrets and variables → Actions**.
 5. Open **Actions → AutoBlog → Run workflow**.
 6. Keep the default `dry_run` enabled for the first run.
