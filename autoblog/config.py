@@ -89,7 +89,7 @@ def validate_config(cfg: dict[str, Any]) -> None:
 
     if llm.get("provider", "gemini") != "gemini":
         raise ConfigError("The current release supports Gemini. Additional providers are planned.")
-    model = llm.get("model", "gemini-2.5-flash")
+    model = llm.get("model", "gemini-3.5-flash-lite")
     if not isinstance(model, str) or not model.strip():
         raise ConfigError("llm.model must be a non-empty Gemini model identifier.")
     _integer(llm.get("max_output_tokens", 8192), "llm.max_output_tokens", 256, 32768)
