@@ -46,7 +46,9 @@ Blogger title lookup and WordPress slug lookup are performed before a create req
 
 - Discord webhook: success/failure notifications.
 - Cloudflare Workers AI: cover image generation.
-- Cloudflare R2: stable public storage for generated images embedded in live posts.\n- Supabase: durable per-publication state across machines and GitHub runners.\n- Wikimedia Commons: openly licensed images with creator and license attribution.
+- Cloudflare R2: stable public storage for generated images embedded in live posts.
+- Supabase: durable per-publication state across machines and GitHub runners.
+- Wikimedia Commons: openly licensed images with creator and license attribution.
 
 None of these optional services are required for the core pipeline.
 
@@ -63,4 +65,5 @@ None of these optional services are required for the core pipeline.
 | Anthropic provider and automatic failover | Implemented |
 | Wikimedia Commons source search and attribution | Implemented |
 | WordPress publishing adapter | Implemented |
-| Supabase durable external state store | Implemented |\n| Multi-blog web dashboard | Planned |
+| Supabase durable external state store | Implemented |
+| Multi-blog web dashboard | Planned |
