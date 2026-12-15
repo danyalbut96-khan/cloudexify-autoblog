@@ -57,7 +57,7 @@ jobs:
         run: .\scripts\install-windows.ps1 -SkipOptionalCloudflare -SkipSetupWizard
       - name: Install development test dependencies
         shell: pwsh
-        run: .\.venv\Scripts\python.exe -m pip install ".[dev]"
+        run: .\.venv\Scripts\python.exe -m pip install ".[dev,dashboard]"
       - name: CLI smoke test
         shell: pwsh
         run: |
