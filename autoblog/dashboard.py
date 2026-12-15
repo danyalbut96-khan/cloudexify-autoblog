@@ -68,6 +68,7 @@ def create_app(token: str | None = None, config_root: str | Path = "config"):
         return path, load_config(path)
 
     def execute_job(job_id: str, profile_id: str, cfg: dict, topic: str | None, dry_run: bool) -> None:
+        jobs[job_id].update({"status": "running"})
         try:
             from autoblog.pipeline import run
 
