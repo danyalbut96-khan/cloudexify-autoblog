@@ -5,7 +5,7 @@ import re
 import urllib.parse
 
 
-ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "blockquote", "strong", "em", "a", "br"}
+ALLOWED_TAGS = {"p", "h2", "h3", "ul", "ol", "li", "blockquote", "strong", "em", "a", "br", "img"}
 
 
 class _TextExtractor(html.parser.HTMLParser):
@@ -23,12 +23,23 @@ class _TextExtractor(html.parser.HTMLParser):
             parsed = urllib.parse.urlparse(attributes["href"])
             if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
                 raise ValueError("Links must use valid HTTPS URLs.")
+        elif tag == "img":
+            if not {"src", "alt"}.issubset(attributes) or set(attributes) - {"src", "alt", "loading"}:
+                raise ValueError("Images require src and alt; only loading is an optional extra attribute.")
+            parsed = urllib.parse.urlparse(attributes["src"])
+            if parsed.scheme:
+                if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+                    raise ValueError("Image URLs must use HTTPS.")
+            elif parsed.netloc or attributes["src"].startswith("/") or ".." in parsed.path.split("/"):
+                raise ValueError("Local preview image paths must be relative and cannot traverse directories.")
+            if attributes.get("loading", "lazy") != "lazy":
+                raise ValueError("Images must use lazy loading.")
         elif attrs:
             raise ValueError(f"Attributes are not allowed on <{tag}>.")
 
     def handle_endtag(self, tag):
-        if tag not in ALLOWED_TAGS:
-            raise ValueError(f"Unsupported HTML tag: </{tag}>")
+        if tag not in ALLOWED_TAGS or tag == "img":
+            raise ValueError(f"Unsupported HTML closing tag: </{tag}>")
 
     def handle_data(self, data):
         self.parts.append(data)
