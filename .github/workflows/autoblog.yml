@@ -16,10 +16,10 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: autoblog-publishing
+  group: autoblog-publishing-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -45,15 +45,26 @@ jobs:
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
           WORKFLOW_DRY_RUN: ${{ inputs.dry_run || 'true' }}
+          TOPIC: ${{ inputs.topic }}
         run: |
           ARGS=()
-          if [ -n "${{ inputs.topic }}" ]; then
-            ARGS+=(--topic "${{ inputs.topic }}")
+          if [ -n "$TOPIC" ]; then
+            ARGS+=(--topic "$TOPIC")
           fi
           if [ "$WORKFLOW_DRY_RUN" = "true" ]; then
             ARGS+=(--dry-run)
           fi
           python main.py "${ARGS[@]}"
+      - name: Persist publishing state
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: persist AutoBlog publishing state [skip ci]"
+            git push
+          fi
       - name: Upload preview
         if: always()
         uses: actions/upload-artifact@v6
