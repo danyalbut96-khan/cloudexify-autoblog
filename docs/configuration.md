@@ -9,7 +9,7 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 - `research`: RSS/Atom feed list, maximum age, candidate limit and request timeout.
 - `llm`: Gemini or Anthropic primary provider, model, optional fallback provider/model, output token cap and temperature.
 - `publishing`: currently Blogger.
-- `images`: `none` or `cloudflare`; Cloudflare image generation is optional and its model is user-configurable.
+- `images`: `none`, `cloudflare` or `wikimedia`; Cloudflare generation is optional and Wikimedia Commons adds visible licensing attribution.
 - `quality`: duplicate-title and HTML/content validation policy.
 
 ## Supported values
@@ -18,7 +18,7 @@ Run `autoblog init` for an interactive first-time setup. The wizard writes `conf
 - `llm.provider`: `gemini` or `anthropic`.
 - `llm.fallback.enabled`: `true` or `false`; when enabled, configure a different provider and its model.
 - `publishing.platform`: `blogger`.
-- `images.mode`: `none` or `cloudflare`.
+- `images.mode`: `none`, `cloudflare` or `wikimedia`.
 
 The application rejects unsupported providers and publishing platforms instead of silently ignoring them. Keep draft mode until Blogger publishing has been tested.
 
