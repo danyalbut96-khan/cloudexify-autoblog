@@ -7,302 +7,166 @@
 **Research → Write → Validate → Publish**
 
 <p>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
-  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-10B981">
-  <img alt="GitHub Actions" src="https://img.shields.io/badge/Automation-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white">
-  <img alt="Local CLI" src="https://img.shields.io/badge/Mode-Local%20CLI-4B5563?logo=gnubash&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/Version-0.2.0--alpha-orange">
+<img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
+<img alt="Windows" src="https://img.shields.io/badge/Desktop-Windows%2010%2F11-0078D4?logo=windows&logoColor=white">
+<img alt="MIT" src="https://img.shields.io/badge/License-MIT-10B981">
+<img alt="GitHub Actions" src="https://img.shields.io/badge/Automation-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white">
 </p>
 
-**An extensible, self-hosted blog automation toolkit. Run it from GitHub Actions or your own terminal.**
+**A configurable, self-hosted blog automation toolkit. Local desktop setup is Windows-first for this release.**
 
-[Quick Start](#-quick-start) · [Local CLI](#-run-locally) · [GitHub Actions](#-run-with-github-actions) · [Integrations](#-optional-integrations) · [Docs](docs/) · [Contributing](CONTRIBUTING.md)
+[Windows Quick Start](#windows-quick-start) · [GitHub Actions](#github-actions) · [Configuration](#configuration) · [Integrations](#integrations) · [Documentation](docs/)
 
 </div>
 
 ---
 
-## What is Cloudexify AutoBlog?
+## What it does
 
-Cloudexify AutoBlog is an open-source automation toolkit for people who operate blogs, niche publications and content websites. It helps you discover topics, generate structured articles, validate content, optionally create cover images and publish to a supported blogging platform.
+Cloudexify AutoBlog automates topic research, AI-assisted article generation, content validation, optional cover-image generation and Blogger publishing.
 
-**You choose where it runs.** Use a fork with GitHub Actions for scheduled, serverless automation—or install the Python package and run everything from your own computer or server. Both modes use the same configuration and core engine.
+Current local desktop support targets Windows 10/11. Linux and macOS local installer support is deferred to a later release. GitHub Actions is independently supported.
 
-No Cloudexify account, paid dashboard or always-on Cloudexify server is required.
+- Configurable publication name, niche, audience, language and timezone.
+- RSS/Atom research or manually supplied topics.
+- Gemini article generation with a configurable model ID.
+- Configurable article type, tone, categories and word limits.
+- Blogger draft/live publishing.
+- Optional Discord notifications.
+- Optional Cloudflare Workers AI images and R2 storage.
+- Local preview generation and dry-run mode.
+- GitHub Actions scheduled and manual runs.
+- MIT license; fork, modify, extend and redistribute.
 
-## Why AutoBlog?
+## Windows Quick Start
 
-- **Niche-independent:** technology, education, travel, food, business, finance or your own subject.
-- **Two execution modes:** GitHub Actions and a local terminal CLI.
-- **Configuration-first:** publication name, niche, audience, language, tone, categories, feeds and publishing mode are not hard-coded.
-- **AI-assisted writing:** Gemini provider with structured article output.
-- **Research input:** RSS/Atom feed collection or a manually supplied topic.
-- **Editorial guardrails:** title and description limits, word counts, heading requirements, allowed categories, duplicate-title checks and HTML allow-list validation.
-- **Preview before publishing:** dry-run HTML output and generated image artifacts.
-- **Blogger publishing:** OAuth-based draft or live publishing with duplicate lookup and permalink verification.
-- **Optional Discord alerts:** receive successful-run and failure notifications.
-- **Optional Cloudflare images:** generate cover art with Workers AI and store public assets in R2.
-- **Extensible Python package:** install, import, customize, fork and build your own product.
+### 1. Requirements
 
-## Architecture
+Install Python 3.11+ from https://www.python.org/downloads/windows/. During installation, enable Add python.exe to PATH. Git for Windows is recommended.
 
-```mermaid
-flowchart TD
-  A[GitHub Actions or Local CLI] --> B[Load YAML and environment]
-  B --> C[RSS feeds or manual topic]
-  C --> D[Gemini provider]
-  D --> E[Content quality and HTML checks]
-  E --> F{Image mode}
-  F -->|none| G[Preview / Blogger]
-  F -->|Cloudflare AI| H[Generate cover image]
-  H --> I{Execution mode}
-  I -->|Dry run| J[Save image in out/]
-  I -->|Publishing| K[Upload and verify Cloudflare R2]
-  K --> G
-  G --> L[Discord notification]
-```
+### 2. Clone
 
-## Feature matrix
+    git clone https://github.com/danyalbut96-khan/cloudexify-autoblog.git
+    cd cloudexify-autoblog
 
-| Capability | 0.2.0 |
+### 3. Install and configure
+
+Open PowerShell in the repository:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    .\scripts\install-windows.ps1
+
+This creates an isolated .venv, installs AutoBlog and optional Cloudflare dependencies, launches the setup wizard and validates the configuration.
+
+To skip Cloudflare dependencies:
+
+    .\scripts\install-windows.ps1 -SkipOptionalCloudflare
+
+To install without launching the wizard:
+
+    .\scripts\install-windows.ps1 -SkipSetupWizard
+
+### 4. Add your API key
+
+Open the root .env file and set GEMINI_API_KEY. Add Blogger OAuth credentials only when you are ready to publish. Discord and Cloudflare are optional.
+
+### 5. Validate and preview
+
+    .\.venv\Scripts\autoblog.exe validate
+    .\.venv\Scripts\autoblog.exe run --topic "A useful topic for my readers" --dry-run
+
+Inspect the generated preview in out\ before publishing. Dry-run still calls the AI API and may incur provider charges, but does not publish.
+
+Full guide: [Windows installation and troubleshooting](docs/windows.md).
+
+## Configuration: your selections are used
+
+The setup wizard saves its answers in config/settings.yml. Future runs read those saved settings.
+
+| Setting | Purpose |
 |---|---|
-| Generic publication configuration | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Local Python CLI and package entry point | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| GitHub Actions scheduled/manual execution | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| RSS/Atom research and manual topics | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Gemini article generation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Quality and safe HTML validation | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Blogger draft/live publishing | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Discord webhook notifications | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Cloudflare Workers AI cover images | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Cloudflare R2 storage and public URL verification | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| PyPI-ready package metadata and release workflow | <img alt="Ready for setup" src="https://img.shields.io/badge/packaging-ready-blue"> |
-| Discord slash-command control Worker | <img alt="Yes" src="https://img.shields.io/badge/implemented-yes-brightgreen"> |
-| Anthropic provider and automatic failover | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
-| Wikimedia Commons sourcing | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
-| WordPress and additional publishing adapters | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
-| Dashboard and multi-blog management | <img alt="Planned" src="https://img.shields.io/badge/planned-later-lightgrey"> |
+| app.name, app.niche, app.audience | Publication identity and readership |
+| app.language, app.timezone | Article language and timezone |
+| app.publish_mode | Blogger draft or live mode |
+| content.article_type, content.tone | Editorial type and writing style |
+| content.categories, default_category | Allowed labels |
+| content.min_words, max_words | Article length |
+| llm.model | Gemini model identifier |
+| images.mode | none or cloudflare |
+| images.model | Cloudflare image model |
+| research.feeds | RSS/Atom sources |
 
-The status table distinguishes shipped functionality from future work. Optional integrations are not required to run the core engine. The slash-command Worker is a separate Cloudflare deployment.
+Edit config\settings.yml in Notepad or VS Code whenever you want to change a choice. Run autoblog validate afterwards. A non-empty GEMINI_MODEL in .env intentionally overrides llm.model.
 
-## 🚀 Quick start
+Keep credentials in .env. Never put secrets in YAML or commit .env.
 
-### Option A — Install the Python package
+## GitHub Actions
 
-Once a version is published to PyPI:
+You can also fork this repository and run automation in GitHub Actions without keeping your PC on.
 
-```bash
-python -m pip install cloudexify-autoblog
-autoblog init
-autoblog validate
-```
+1. Fork the repository.
+2. Copy config/settings.example.yml to config/settings.yml in your fork.
+3. Customize the publication configuration.
+4. Add credentials under Settings → Secrets and variables → Actions.
+5. Open Actions → AutoBlog → Run workflow.
+6. Keep manual dry_run enabled for the first run and inspect the preview artifact.
+7. Test Blogger draft publishing before switching to live mode.
 
-The PyPI project still needs its first publication and Trusted Publisher setup. Until then, use Option B or install from the Git repository.
+Scheduled runs follow .github/workflows/autoblog.yml. GitHub cron uses UTC.
 
-### Option B — Install from GitHub
+## Integrations
 
-```bash
-git clone https://github.com/danyalbut96-khan/cloudexify-autoblog.git
-cd cloudexify-autoblog
+**Discord:** Set DISCORD_WEBHOOK_URL in .env or GitHub Actions Secrets. See [Discord setup](docs/discord.md).
 
-python -m venv .venv
-source .venv/bin/activate
+**Cloudflare Workers AI:** Set images.mode to cloudflare and configure CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN.
 
-python -m pip install --upgrade pip
-python -m pip install -e .
-autoblog init
-```
+**Cloudflare R2:** Configure R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME and R2_PUBLIC_BASE_URL for public generated images in live Blogger posts.
 
-On Windows PowerShell, activate the environment with:
+See [Cloudflare setup](docs/cloudflare.md).
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+## Commands (PowerShell)
 
-### Configure credentials
+    .\.venv\Scripts\autoblog.exe --help
+    .\.venv\Scripts\autoblog.exe --version
+    .\.venv\Scripts\autoblog.exe init
+    .\.venv\Scripts\autoblog.exe validate
+    .\.venv\Scripts\autoblog.exe run --topic "Your article topic" --dry-run
+    .\.venv\Scripts\autoblog.exe run --topic "Your article topic"
 
-Open the generated `.env` file and set:
+The CLI runs one cycle and exits. Use Windows Task Scheduler for recurring local runs and prevent overlapping executions.
 
-```dotenv
-GEMINI_API_KEY=your_gemini_api_key
-```
+## Current platform scope
 
-Edit `config/settings.yml` and configure your publication name, niche, audience, language, categories and RSS sources.
-
-### Validate and run a preview
-
-```bash
-autoblog validate
-autoblog run --topic "A useful topic for my readers" --dry-run
-```
-
-Your preview is saved under `out/`. No Blogger credentials are needed for a dry-run.
-
-## 💻 Run locally
-
-The local CLI is a supported operating mode—not just a developer utility.
-
-| Command | Purpose |
+| Capability | Status |
 |---|---|
-| `autoblog --help` | Show all commands |
-| `autoblog --version` | Show installed version |
-| `autoblog init` | Create config and a private local `.env` template |
-| `autoblog validate` | Validate YAML configuration |
-| `autoblog run --topic "..." --dry-run` | Generate a preview only |
-| `autoblog run --topic "..."` | Run according to configured draft/live mode |
-| `autoblog run --topic "..." --live` | Explicitly override to public live publishing |
-| `autoblog run --no-notify` | Disable Discord notification for one run |
+| Windows local installer and guide | Added in this development branch |
+| Interactive configurable setup | Available; wizard improvements in progress |
+| GitHub Actions | Supported |
+| Gemini, RSS and Blogger | Supported |
+| Discord notifications | Optional |
+| Cloudflare images and R2 | Optional |
+| Linux/macOS local installers | Deferred |
+| Other LLM providers and publishing platforms | Future work |
+| First PyPI publication | Requires project registration and publishing setup |
 
-You can schedule the CLI with cron, systemd timers or Windows Task Scheduler. The CLI runs one job and exits; it does not install a background daemon.
+## Documentation
 
-See [Local CLI Guide](docs/local-cli.md).
-
-## ⚙️ Run with GitHub Actions
-
-GitHub Actions is useful when you want scheduled automation without maintaining a server.
-
-1. Fork this repository.
-2. Copy `config/settings.example.yml` to `config/settings.yml` in your fork.
-3. Customize your publication configuration.
-4. Add the required values under **Settings → Secrets and variables → Actions**.
-5. Open **Actions → AutoBlog → Run workflow**.
-6. Keep the default `dry_run` enabled for the first run.
-7. Download and inspect the `autoblog-preview` artifact.
-8. Test Blogger draft mode before switching your config to live.
-
-Scheduled runs follow the cron schedule in `.github/workflows/autoblog.yml` and the configured `app.publish_mode`. Manual runs default to dry-run. GitHub cron uses UTC.
-
-### Required secrets
-
-| Secret | Needed for |
-|---|---|
-| `GEMINI_API_KEY` | AI article generation |
-| `BLOGGER_BLOG_ID` | Blogger publishing |
-| `BLOGGER_CLIENT_ID` | Blogger publishing |
-| `BLOGGER_CLIENT_SECRET` | Blogger publishing |
-| `BLOGGER_REFRESH_TOKEN` | Blogger publishing |
-
-Only the Gemini key is required for a dry-run. Blogger credentials are required when publishing.
-
-## 🔌 Optional integrations
-
-### Discord notifications
-
-Create a channel webhook in Discord (**Edit Channel → Integrations → Webhooks**) and set `DISCORD_WEBHOOK_URL` in your local `.env` or GitHub Actions Secrets.
-
-AutoBlog sends a concise success/failure message with the article title, preview path or published URL. Notifications are optional and do not block publishing if Discord is unavailable.
-
-Guide: [Discord Setup](docs/discord.md).
-
-### Cloudflare Workers AI + R2
-
-Cloudflare is optional. The core workflow does not need it.
-
-To generate cover images, set `images.mode: cloudflare` and configure:
-
-- `CLOUDFLARE_ACCOUNT_ID` — GitHub Variable or local environment.
-- `CLOUDFLARE_API_TOKEN` — GitHub Secret or local environment.
-- `CF_IMAGE_MODEL` — optional model override.
-
-For live Blogger posts with generated images, configure R2 as well:
-
-- `R2_ACCESS_KEY_ID`
-- `R2_SECRET_ACCESS_KEY`
-- `R2_BUCKET_NAME`
-- `R2_PUBLIC_BASE_URL`
-
-Install the optional dependency:
-
-```bash
-python -m pip install -e ".[cloudflare]"
-```
-
-Dry-runs save images under `out/`. Live publishing uploads the image to R2, checks the stored object and verifies the public HTTPS URL before embedding it into the article.
-
-Guide: [Cloudflare Setup](docs/cloudflare.md).
-
-## 🧩 Configuration
-
-All publication-specific values belong in `config/settings.yml`. Keep secrets in `.env` or GitHub Secrets.
-
-| Key | Description |
-|---|---|
-| `app.name` | Publication name |
-| `app.niche` | Subject area |
-| `app.audience` | Target readers |
-| `app.language` | Content language |
-| `app.timezone` | Publication timezone metadata |
-| `app.publish_mode` | `draft` or `live` |
-| `content.categories` | Allowed category labels |
-| `content.min_words` / `max_words` | Article length bounds |
-| `research.feeds` | RSS/Atom source URLs |
-| `llm.model` | Gemini model identifier |
-| `images.mode` | `none` or `cloudflare` |
-
-Full guide: [Configuration](docs/configuration.md).
-
-## 📦 Packages and releases
-
-AutoBlog is structured as a standard Python distribution:
-
-- Distribution: `cloudexify-autoblog`
-- CLI executable: `autoblog`
-- Optional extra: `cloudexify-autoblog[cloudflare]`
-- Source and wheel archives: GitHub Release assets
-- PyPI publishing: prepared with GitHub Actions OIDC Trusted Publishing
-
-PyPI publication is not active until the project is registered/configured on PyPI and the repository variable `PYPI_PUBLISH_ENABLED=true` is enabled. See [Release & Packaging](docs/release-and-packaging.md).
-
-## 🛡️ Security and repository governance
-
-- Never commit API keys, OAuth tokens, Discord webhooks or R2 credentials.
-- Keep `config/settings.yml` and `.env` private.
-- Use dry-run and Blogger draft mode before live publishing.
-- Avoid automatic retries for ambiguous remote create requests.
-- Review generated content and source claims before publication.
-- Protect `main` with required pull requests and CI checks.
-
-See [Security Policy](SECURITY.md) and [Main Branch Protection](docs/branch-protection.md).
-
-## 🧑‍💻 Extend and contribute
-
-AutoBlog is MIT-licensed. You can fork it, modify it, build integrations, create a hosted service or sell a modified commercial product, while preserving the required MIT notices.
-
-Contributions should keep providers and publishing adapters modular, optional integrations opt-in, and secrets out of source control.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## 🗺️ Roadmap
-
-- [x] Local CLI and installable Python package foundation
-- [x] GitHub Actions scheduled/manual mode
-- [x] Gemini + RSS + Blogger core
-- [x] Discord webhook notifications
-- [x] Cloudflare Workers AI + R2 cover-image path
-- [ ] Discord slash-command control Worker
-- [ ] Anthropic provider and provider fallback
-- [ ] Wikimedia Commons image search and attribution
-- [ ] WordPress and more publishing adapters
-- [ ] Durable external state backend and multi-blog dashboard
-- [ ] First public PyPI release
-
-## 📚 Documentation
-
-- [Architecture](docs/architecture.md)
-- [Installation](docs/installation.md)
+- [Windows installation](docs/windows.md)
+- [Installation overview](docs/installation.md)
 - [Local CLI](docs/local-cli.md)
 - [Configuration](docs/configuration.md)
-- [API keys and secrets](docs/secrets.md)
-- [Discord notifications and slash-command Worker](docs/discord.md)
+- [Secrets](docs/secrets.md)
+- [Discord](docs/discord.md)
 - [Cloudflare](docs/cloudflare.md)
-- [Release and packaging](docs/release-and-packaging.md)
-- [Branch protection](docs/branch-protection.md)
+- [Architecture](docs/architecture.md)
+- [Packaging and releases](docs/release-and-packaging.md)
 - [Troubleshooting](docs/troubleshooting.md)
-- [Security policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
 
-## 📄 License
+## License
 
-MIT License. See [LICENSE](LICENSE) and [third-party notices](LICENSE-THIRD-PARTY.md).
+MIT. You may use, modify, redistribute and sell modified versions while preserving the required copyright and license notices. See LICENSE and LICENSE-THIRD-PARTY.md.
 
 <div align="center">
 
