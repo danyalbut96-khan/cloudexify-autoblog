@@ -95,17 +95,18 @@ def _add_cover_image(article: dict, cfg: dict, slug: str, dry_run: bool) -> str 
 
 
 def run(cfg: dict, topic: str | None = None, dry_run: bool = True) -> dict:
+    state = create_state_store(cfg)
+    existing_titles = state.titles()
     title, source_text = choose_topic(cfg, topic)
     article = generate(cfg, title, source_text)
-    state = create_state_store(cfg)
-    errors = validate_article(article, cfg, state.titles())
+    errors = validate_article(article, cfg, existing_titles)
     if errors:
         raise RuntimeError("Quality gate rejected article:\n- " + "\n- ".join(errors))
 
     Path("out").mkdir(exist_ok=True)
     slug = _slug(article["title"])
     image_path = _add_cover_image(article, cfg, slug, dry_run)
-    errors = validate_article(article, cfg, state.titles())
+    errors = validate_article(article, cfg, existing_titles)
     if errors:
         raise RuntimeError("Final quality gate rejected article:\n- " + "\n- ".join(errors))
 
