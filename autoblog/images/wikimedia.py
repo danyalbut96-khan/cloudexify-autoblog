@@ -100,11 +100,12 @@ class WikimediaCommonsProvider:
             parsed_image = urlparse(image_url)
             if parsed_image.scheme != "https" or parsed_image.hostname != "upload.wikimedia.org":
                 continue
-            if not license_url.startswith("https://"):
+            if license_url and not license_url.startswith("https://"):
                 continue
             artist = _metadata_value(metadata, "Artist") or _metadata_value(metadata, "Credit") or "Unknown creator"
             alt_text = _metadata_value(metadata, "ObjectName") or title.removeprefix("File:")
             page_url = "https://commons.wikimedia.org/wiki/" + quote(title.replace(" ", "_"), safe="/:_()")
+            license_url = license_url or page_url
             return CommonsImage(
                 image_url=image_url,
                 page_url=page_url,
