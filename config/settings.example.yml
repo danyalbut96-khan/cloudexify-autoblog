@@ -6,7 +6,6 @@ app:
   niche: "Your publication topic"
   timezone: "UTC"
   publish_mode: "draft" # draft | live
-  max_articles_per_run: 1
 
 content:
   categories: ["Guides", "News", "Analysis"]
@@ -14,7 +13,6 @@ content:
   article_type: "evergreen"
   min_words: 700
   max_words: 1400
-  min_headings: 3
   tone: "Clear, factual, practical"
   system_instructions: "Use original wording. Never invent facts, quotations, statistics, or sources."
 
@@ -30,18 +28,28 @@ research:
 
 llm:
   provider: "gemini"
-  model: "gemini-2.5-flash"
+  model: "gemini-3.5-flash-lite"
+  fallback:
+    enabled: false
+    provider: "anthropic"
+    model: ""
   max_output_tokens: 8192
   temperature: 0.4
+
+state:
+  backend: "local" # local | supabase
+  path: "data/state.json"
+  supabase:
+    blog_key: "main-publication"
+    table: "autoblog_state"
 
 publishing:
   platform: "blogger"
 
 images:
-  mode: "none" # none | cloudflare
+  mode: "none" # none | cloudflare | wikimedia
   model: "@cf/black-forest-labs/flux-2-dev"
   insert_in_article: true
 
 quality:
   reject_duplicate_titles: true
-  min_headings: 3

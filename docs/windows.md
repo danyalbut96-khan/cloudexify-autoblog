@@ -1,6 +1,6 @@
 # Windows installation (PowerShell)
 
-The current local desktop target is Windows 10/11. Linux and macOS local installer support is intentionally deferred to a later release. GitHub Actions remains available independently.
+Windows 10/11 is one of three supported deployment paths. Linux distributions have a separate Bash installer; GitHub Actions is supported independently. See the Linux guide at linux.md.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ From PowerShell in the cloned repository:
     Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
     .\scripts\install-windows.ps1
 
-The execution-policy setting applies only to the current PowerShell process. The installer checks Python, creates an isolated virtual environment, updates pip, installs AutoBlog with Cloudflare's optional dependency, starts the setup wizard and validates the configuration.
+The execution-policy setting applies only to the current PowerShell process. The installer checks Python, creates an isolated virtual environment, updates pip, installs AutoBlog with the optional integration bundle, starts the setup wizard and validates the configuration. The bundle includes Anthropic, Cloudflare and the local dashboard.
 
 Skip optional Cloudflare packages:
 
@@ -50,11 +50,11 @@ You can activate the environment with .\.venv\Scripts\Activate.ps1, then use aut
 
 ## Configuration choices
 
-The setup wizard writes selected values to config/settings.yml. Publication name, niche, audience, language, timezone, article tone/type, categories, word limits and Gemini model are configurable. The image mode is none or cloudflare. Blogger publishing mode is draft or live. Choose draft first; live mode can publish publicly.
+The setup wizard writes selected values to config/settings.yml. Publication name, niche, audience, language, timezone, article tone/type, categories, word limits and Gemini model are configurable. The image mode is none, cloudflare or wikimedia. Wikimedia mode adds visible license attribution. Blogger publishing mode is draft or live. Choose draft first; live mode can publish publicly.
 
 Edit config\settings.yml in Notepad or VS Code to change selections later. Run autoblog validate after editing. A non-empty GEMINI_MODEL in .env overrides llm.model in YAML.
 
-Secrets belong in the root .env file, never in YAML or source control. GEMINI_API_KEY is required for generation. Blogger OAuth values are needed only for publishing. Discord and Cloudflare are optional.
+Secrets belong in the root .env file, never in YAML or source control. Set the key for the selected provider: GEMINI_API_KEY or ANTHROPIC_API_KEY. Configure both keys if automatic fallback is enabled. Blogger OAuth values or WordPress Application Password credentials are needed only for publishing. Discord, Cloudflare and Wikimedia Commons are optional.
 
 ## Generated files
 

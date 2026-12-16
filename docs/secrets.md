@@ -8,9 +8,10 @@ Never paste real keys into source files, issues, pull requests, screenshots or w
 
 | GitHub Secret | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Gemini API access |
+| `GEMINI_API_KEY` | Gemini API access when Gemini is selected |
+| `ANTHROPIC_API_KEY` | Anthropic API access when Anthropic is selected or configured as fallback |
 
-Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as `GEMINI_API_KEY`.
+Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as `GEMINI_API_KEY`. For Anthropic, create an API key in the Anthropic Console and store it as `ANTHROPIC_API_KEY`. The `GEMINI_MODEL` and `ANTHROPIC_MODEL` variables can optionally override the primary provider's YAML model; leave them blank to use the configured model.
 
 ## Required for Blogger publishing
 
@@ -22,6 +23,31 @@ Create a key in [Google AI Studio](https://aistudio.google.com/) and store it as
 | `BLOGGER_REFRESH_TOKEN` | OAuth refresh token with Blogger access |
 
 Enable Blogger API v3 in [Google Cloud Console](https://console.cloud.google.com/), configure OAuth consent, create an OAuth client, request scope `https://www.googleapis.com/auth/blogger`, and obtain a refresh token for the account that can edit the destination blog.
+
+## Optional local dashboard
+
+- `AUTOBLOG_DASHBOARD_TOKEN` — optional persistent login token for the local dashboard. If blank, a random token is generated and printed at startup.
+
+Keep the dashboard bound to localhost. See [dashboard security guidance](dashboard.md).
+
+## Optional Supabase state backend
+
+| GitHub Setting | Type | Purpose |
+|---|---|---|
+| `SUPABASE_URL` | Variable | Supabase project HTTPS URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret | Server-side database access |
+
+Enable `state.backend: supabase` and run the supplied SQL schema. Never expose the service-role key in browser code. See [Supabase durable state](supabase-state.md).
+
+## Optional WordPress publishing
+
+| GitHub Setting | Type | Purpose |
+|---|---|---|
+| `WORDPRESS_SITE_URL` | Variable | HTTPS WordPress site URL |
+| `WORDPRESS_USERNAME` | Variable | Dedicated WordPress user |
+| `WORDPRESS_APP_PASSWORD` | Secret | WordPress Application Password |
+
+Create a dedicated Editor user and an Application Password. See [WordPress publishing](wordpress.md).
 
 ## Optional Discord notifications
 

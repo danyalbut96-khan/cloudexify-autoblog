@@ -22,7 +22,7 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
 $VP = Join-Path $Root ".venv\Scripts\python.exe"
 & $VP -m pip install --upgrade pip
 if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed." }
-if ($SkipOptionalCloudflare) { & $VP -m pip install . } else { & $VP -m pip install ".[cloudflare]" }
+if ($SkipOptionalCloudflare) { & $VP -m pip install ".[anthropic,dashboard]" } else { & $VP -m pip install ".[all]" }
 if ($LASTEXITCODE -ne 0) { throw "AutoBlog package installation failed." }
 Write-Host "Installation completed." -ForegroundColor Green
 Write-Host "CLI path: .\.venv\Scripts\autoblog.exe"

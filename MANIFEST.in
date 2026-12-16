@@ -3,4 +3,11 @@ include LICENSE
 include LICENSE-THIRD-PARTY.md
 include CHANGELOG.md
 include CITATION.cff
+include CONTRIBUTING.md
+include SECURITY.md
+include .env.example
+include config/settings.example.yml
 recursive-include autoblog/templates *.yml *.example
+recursive-include docs *.md *.sql
+recursive-include scripts *.ps1 *.sh
+recursive-include .github/workflows *.yml

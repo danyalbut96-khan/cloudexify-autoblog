@@ -28,7 +28,8 @@ def _session() -> requests.Session:
     return session
 
 
-def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20) -> list[Candidate]:
+def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20,
+            max_candidates: int = 20) -> list[Candidate]:
     cutoff = datetime.now(UTC) - timedelta(hours=max_age_hours)
     found: list[Candidate] = []
     session = _session()
@@ -60,4 +61,4 @@ def collect(feeds: list[dict], max_age_hours: int = 72, timeout: int = 20) -> li
                                    summary, stamp, int(feed.get("weight", 1))))
     found.sort(key=lambda item: (item.weight, item.published or datetime.min.replace(tzinfo=UTC)),
                reverse=True)
-    return found
+    return found[:max(1, int(max_candidates))]

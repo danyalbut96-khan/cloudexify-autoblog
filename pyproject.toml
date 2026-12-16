@@ -1,26 +1,27 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloudexify-autoblog"
-version = "0.2.0a1"
-description = "Configurable blog automation for GitHub Actions and local terminals."
+version = "0.3.0"
+description = "Cross-platform AI blog automation for local systems and GitHub Actions."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-THIRD-PARTY.md"]
 authors = [{ name = "Cloudexify" }]
 keywords = ["blogging", "automation", "ai", "rss", "blogger", "github-actions"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Environment :: Console",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Internet :: WWW/HTTP",
 ]
 dependencies = [
@@ -34,8 +35,10 @@ dependencies = [
 
 [project.optional-dependencies]
 cloudflare = ["boto3>=1.35,<2"]
-dev = ["build>=1.2,<2", "pytest>=8.0,<10", "ruff>=0.9,<1", "twine>=6,<8"]
-all = ["boto3>=1.35,<2"]
+anthropic = ["anthropic>=0.40,<1"]
+dashboard = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
+dev = ["build>=1.2,<2", "httpx>=0.27,<1", "pytest>=8.0,<10", "ruff>=0.9,<1", "twine>=6,<7"]
+all = ["boto3>=1.35,<2", "anthropic>=0.40,<1", "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
 
 [project.scripts]
 autoblog = "autoblog.cli:main"
