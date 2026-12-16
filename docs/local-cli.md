@@ -4,6 +4,16 @@ The local CLI is a first-class execution mode. GitHub Actions is convenient for 
 
 ## Install
 
+### Windows 10/11
+
+Use the PowerShell installer described in [windows.md](windows.md).
+
+### Linux distributions
+
+Use the portable Bash installer described in [linux.md](linux.md).
+
+### Manual Python installation
+
 ```bash
 git clone https://github.com/danyalbut96-khan/cloudexify-autoblog.git
 cd cloudexify-autoblog
@@ -27,7 +37,7 @@ Run:
 autoblog init
 ```
 
-The wizard asks for your publication name, niche, target readers, language, timezone, writing tone, categories and Gemini model. Press Enter to keep the suggested value. It keeps publishing in safe Blogger draft mode and can securely prompt for the Gemini API key without echoing it to the terminal.
+The wizard asks for publication identity, language, timezone, tone, categories, article type, minimum/maximum word limits, primary AI provider/model, optional fallback provider/model, image mode/model (none, Cloudflare or Wikimedia Commons), publishing platform (Blogger or WordPress), state backend (local or Supabase), and draft/live publishing mode. Press Enter to keep the suggested value. Draft is the safe default; selecting live requires typing LIVE to confirm. The wizard can securely prompt for the Gemini API key without echoing it to the terminal.
 
 It creates:
 
@@ -58,7 +68,7 @@ This creates starter files without prompts. Add your key to `.env` manually.
 | `llm.model` | Gemini model identifier | Technical admin |
 | `.env` values | API keys, OAuth tokens, webhooks and storage credentials | System admin only |
 
-Never share or commit `.env`. The Gemini API key is required for generation; Blogger credentials are only required when publishing.
+Never share or commit `.env`. The API key for the selected AI provider is required for generation. Configure both provider keys when automatic fallback is enabled; Blogger credentials are only required when publishing.
 
 ## Validate and preview
 
@@ -101,3 +111,28 @@ See [Discord](discord.md) and [Cloudflare](cloudflare.md).
 ## Scheduling
 
 Use cron, a systemd timer or Windows Task Scheduler to invoke `autoblog run`. AutoBlog is a one-run process and does not install a persistent daemon. Configure the scheduler to avoid overlapping runs.
+
+
+## Multiple publication profiles
+
+Create one private configuration file per publication:
+
+    autoblog init --config config/profiles/finance.yml
+    autoblog init --config config/profiles/technology.yml
+
+Validate or run a specific profile by passing the same path:
+
+    autoblog validate --config config/profiles/finance.yml
+    autoblog run --config config/profiles/finance.yml --topic "A finance topic" --dry-run
+
+Set a unique state.path for each local profile, or use the Supabase backend with a unique state.supabase.blog_key. Keep config/profiles/ out of version control; it is ignored by Git.
+
+
+## Local dashboard
+
+Install the optional dashboard extra and run:
+
+    python -m pip install '.[dashboard]'
+    autoblog dashboard
+
+The dashboard is local-only and uses a one-time terminal token. See [dashboard.md](dashboard.md) for profile, history and publishing controls.

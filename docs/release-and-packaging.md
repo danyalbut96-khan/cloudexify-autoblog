@@ -4,7 +4,7 @@ AutoBlog is a standard Python distribution.
 
 - Distribution: `cloudexify-autoblog`
 - CLI command: `autoblog`
-- Optional extra: `cloudexify-autoblog[cloudflare]`
+- Optional extras: `cloudexify-autoblog[cloudflare]`, `cloudexify-autoblog[anthropic]`, `cloudexify-autoblog[dashboard]`, or `cloudexify-autoblog[all]`
 
 ## Install from source
 
@@ -17,6 +17,10 @@ python -m pip install -e .
 autoblog init
 ```
 
+Anthropic provider support:
+
+    python -m pip install 'cloudexify-autoblog[anthropic]'
+
 Cloudflare R2 support:
 
 ```bash
@@ -26,7 +30,7 @@ python -m pip install -e ".[cloudflare]"
 Development tools:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,dashboard]"
 ```
 
 ## PyPI installation
@@ -44,7 +48,7 @@ autoblog run --topic "A topic for my publication" --dry-run
 
 ## GitHub Releases
 
-When a version tag such as `v0.2.0a1` is pushed, the release workflow:
+When a version tag such as `v0.3.0` is pushed, the release workflow:
 1. Runs tests and lint.
 2. Builds wheel and source distributions.
 3. Validates package metadata.
