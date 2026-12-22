@@ -35,10 +35,10 @@ dependencies = [
 
 [project.optional-dependencies]
 cloudflare = ["boto3>=1.35,<2"]
-anthropic = ["anthropic>=0.40,<1"]
+anthropic = ["anthropic>=0.40,<3"]
 dashboard = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
 dev = ["build>=1.2,<2", "httpx>=0.27,<1", "pytest>=8.0,<10", "ruff>=0.9,<1", "twine>=6,<7"]
-all = ["boto3>=1.35,<2", "anthropic>=0.40,<1", "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
+all = ["boto3>=1.35,<2", "anthropic>=0.40,<3", "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
 
 [project.scripts]
 autoblog = "autoblog.cli:main"
